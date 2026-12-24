@@ -165,9 +165,10 @@ def fetch_earnings(symbol: str) -> dict:
                 rev = fin.loc["Total Revenue"].dropna().sort_index(ascending=False)
                 if len(rev) >= 2 and float(rev.iloc[1]):
                     out["rev_qoq_pct"] = round((float(rev.iloc[0]) / float(rev.iloc[1]) - 1) * 100, 1)
-                for day, v in rev.items():                   # 계절성을 없앤 전년 동기 비교
+                for day, v in rev.items():                   # 계절성을 없앤 전년 동기 비교가 있으면 그것만 쓴다
                     if 350 <= (rev.index[0] - day).days <= 380 and float(v):
                         out["rev_yoy_pct"] = round((float(rev.iloc[0]) / float(v) - 1) * 100, 1)
+                        out.pop("rev_qoq_pct", None)
         except Exception:
             pass
     except Exception:
@@ -354,10 +355,13 @@ def fixed_scores(llm: dict, d: dict, gate: dict) -> dict:
     """차·수·시는 데이터로, 재·실은 LLM 값으로 채운 채점표."""
     d, llm = d or {}, llm or {}
     ok = ("✅", "⚠️", "❌", "❓")
+    sil = llm.get("실") if llm.get("실") in ok else "❓"
+    if sil == "❌" and (d.get("rev_yoy_pct") or 0) > 0:      # 전년보다 매출이 늘었으면 분기 등락만으로 ❌를 주지 않는다
+        sil = "⚠️"
     return {"차": chart_score(d), "수": (d.get("flow") or {}).get("sym", "❓"),
             "재": llm.get("재") if llm.get("재") in ok else "❓",
             "시": gate.get(_region(d["symbol"]), {}).get("sym", "❓") if d.get("symbol") else "❓",
-            "실": llm.get("실") if llm.get("실") in ok else "❓"}
+            "실": sil}
 
 
 def pick_data(p: dict) -> dict:
@@ -610,9 +614,9 @@ theme_plays는 오늘 뉴스·호재에서 포착되는 테마 1~2개에 대해,
 단, 매수 시점·진입 타이밍·'지금 사라'는 절대 쓰지 마라. 목표가도 단정하지 마라. 순위와 비교 근거까지만 제시하고 결정은 사용자 몫이다.
 모든 종목 표기는 매수 권유가 아니라 채점·분석 결과임을 전제로 한다.
 실 채점은 rev_yoy_pct를 우선한다. rev_qoq_pct는 계절성이 섞이므로 그것만으로 ❌를 주지 마라. 두 값을 섞어 부르지 마라.
-volatility_outlook은 위 예상 등락폭 수치를 인용해 쓰고 level과 어긋나는 판정을 내리지 마라.
+volatility_outlook은 한국과 미국을 나눠 쓰고, 각 나라의 판정은 예상 등락폭의 level 값을 그대로 쓴다(예: "코스피는 최근 1년 대비 낮음, ±2.9%"). 둘을 뭉뚱그려 하나로 판정하지 마라.
 
-문체: 짧은 존댓말 문장. 줄표(—, –)와 "축", "흐름", "결국" 같은 말은 쓰지 말고, 채점 항목은 "항목"이라고 부른다.
+문체: 짧은 존댓말 문장. 줄표(—, –)와 "축", "흐름", "결국" 같은 말은 쓰지 말고, 채점 항목은 "항목"이라고 부른다. 숫자와 단위는 붙여 쓰고 퍼센트는 % 기호로 쓴다(예: 0.44%, 1조 5,421억원, 5,246.43).
 
 [이번 호출의 과제]
 {task}"""
