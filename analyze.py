@@ -2,9 +2,8 @@
 # -*- coding: utf-8 -*-
 """
 한미 증시 데일리 브리핑 자동 생성기
-- yfinance로 한국/미국 지수·섹터·VIX·환율·금 수집
-- 등락률, 변동성, 이동평균, RSI 계산
-- Gemini로 흐름·여론·변동성·차수재시실 채점 생성
+- 시세·수급·예상 변동폭 수집과 계산 (market_data.py)
+- 차·수·시와 등급은 규칙으로 계산, 재·실과 해설은 Gemini가 작성
 - docs/data.json 저장 + (선택) 알림
 
 환경변수:
@@ -18,14 +17,14 @@ import os
 import json
 import time
 import datetime
-import math
 import urllib.parse
 import xml.etree.ElementTree as ET
 
 import yfinance as yf
-import pandas as pd
 import requests
 
+import guard
+import market_data as md
 import screener
 
 # ── 추적 대상 ──────────────────────────────────────────────
@@ -119,17 +118,7 @@ GEMINI_API = "https://generativelanguage.googleapis.com/v1beta"
 OUT_PATH = os.path.join(os.path.dirname(__file__), "docs", "data.json")
 
 
-# ── 안전 변환 (NaN/inf → None) ─────────────────────────────
-def _safe(v, ndigits=2):
-    try:
-        f = float(v)
-    except (TypeError, ValueError):
-        return None
-    if f != f or f in (float("inf"), float("-inf")):   # NaN/inf 차단
-        return None
-    return round(f, ndigits)
-
-
+# ── 저장 전 정리 ───────────────────────────────────────────
 def _clean(o):
     """저장 직전 모든 NaN/inf를 None으로 정리 (JSON 호환 보장)."""
     if isinstance(o, dict):
@@ -141,53 +130,7 @@ def _clean(o):
     return o
 
 
-# ── 지표 계산 ──────────────────────────────────────────────
-def rsi(series: pd.Series, period: int = 14):
-    delta = series.diff()
-    gain = delta.clip(lower=0).rolling(period).mean()
-    loss = -delta.clip(upper=0).rolling(period).mean()
-    rs = gain / loss.replace(0, float("nan"))
-    val = (100 - (100 / (1 + rs))).dropna()
-    return _safe(val.iloc[-1], 1) if len(val) else None
-
-
-def analyze_ticker(name: str, symbol: str, group: str = "지표") -> dict:
-    try:
-        df = yf.Ticker(symbol).history(period="3mo", interval="1d")
-        close = df["Close"].dropna() if not df.empty else pd.Series(dtype=float)
-        if len(close) < 5:
-            return {"name": name, "symbol": symbol, "group": group, "error": "no data"}
-
-        last = float(close.iloc[-1])
-        prev = float(close.iloc[-2])
-        chg_pct = _safe((last - prev) / prev * 100) if prev else None
-
-        rets = close.pct_change().dropna()
-        vol_annual = _safe(float(rets.tail(20).std()) * math.sqrt(252) * 100, 1) if len(rets) else None
-
-        ma20 = float(close.tail(20).mean())
-        ma60 = float(close.tail(60).mean()) if len(close) >= 60 else None
-        trend = "상승" if (ma60 and ma20 > ma60) else "하락/횡보"
-
-        recent = close.tail(20)
-        range_pct = _safe((recent.max() - recent.min()) / recent.min() * 100, 1) if recent.min() else None
-
-        return {
-            "name": name,
-            "symbol": symbol,
-            "group": group,
-            "last": _safe(last),
-            "chg_pct": chg_pct,
-            "vol_annual": vol_annual,
-            "range20_pct": range_pct,
-            "rsi": rsi(close),
-            "ma20": _safe(ma20),
-            "trend": trend,
-        }
-    except Exception as e:
-        return {"name": name, "symbol": symbol, "group": group, "error": str(e)}
-
-
+# ── 실적 ───────────────────────────────────────────────────
 def fetch_earnings(symbol: str) -> dict:
     """다가오는 실적 발표일(있으면) + 최근 실적 요약. 실패해도 키트는 정상 동작."""
     out = {}
@@ -219,11 +162,12 @@ def fetch_earnings(symbol: str) -> dict:
         try:
             fin = tk.quarterly_financials
             if fin is not None and not fin.empty and "Total Revenue" in fin.index:
-                rev = fin.loc["Total Revenue"].dropna()
-                if len(rev) >= 2:
-                    cur, prev = float(rev.iloc[0]), float(rev.iloc[1])
-                    if prev:
-                        out["rev_qoq_pct"] = round((cur - prev) / abs(prev) * 100, 1)
+                rev = fin.loc["Total Revenue"].dropna().sort_index(ascending=False)
+                if len(rev) >= 2 and float(rev.iloc[1]):
+                    out["rev_qoq_pct"] = round((float(rev.iloc[0]) / float(rev.iloc[1]) - 1) * 100, 1)
+                for day, v in rev.items():                   # 계절성을 없앤 전년 동기 비교
+                    if 350 <= (rev.index[0] - day).days <= 380 and float(v):
+                        out["rev_yoy_pct"] = round((float(rev.iloc[0]) / float(v) - 1) * 100, 1)
         except Exception:
             pass
     except Exception:
@@ -231,30 +175,17 @@ def fetch_earnings(symbol: str) -> dict:
     return out
 
 
-# ── 여론(뉴스) 수집 ────────────────────────────────────────
 def fetch_weekly(symbol: str, name: str) -> dict:
-    """최근 5거래일 종가 + 일별 등락률. 주간 흐름 차트용."""
-    try:
-        df = yf.Ticker(symbol).history(period="12d", interval="1d")
-        close = df["Close"].dropna()
-        if len(close) < 2:
-            return None
-        recent = close.tail(6)              # 등락률 계산 위해 6일(직전 1일 포함)
-        dates, vals, chgs = [], [], []
-        prev = None
-        for ts, v in recent.items():
-            v = float(v)
-            if prev is not None:
-                dates.append(f"{ts.month}/{ts.day}")
-                vals.append(round(v, 2))
-                chgs.append(round((v - prev) / prev * 100, 2))
-            prev = v
-        # 최근 5일만
-        return {"name": name, "dates": dates[-5:], "close": vals[-5:], "chg": chgs[-5:]}
-    except Exception:
+    """최근 5거래일 종가와 일별 등락률. 주간 차트용."""
+    close = md.history(symbol)["Close"].tail(6)
+    if len(close) < 2:
         return None
+    chg = (close.pct_change() * 100).round(2).iloc[1:]
+    return {"name": name, "dates": [f"{d.month}/{d.day}" for d in chg.index],
+            "close": [round(float(v), 2) for v in close.iloc[1:]], "chg": [float(v) for v in chg]}
 
 
+# ── 여론(뉴스) 수집 ────────────────────────────────────────
 import re as _re
 import html as _html
 
@@ -343,7 +274,7 @@ def fetch_news(per_query: int = 5) -> dict:
 
 
 # ── 규칙 기반 채점 (같은 데이터면 항상 같은 결과) ──────────
-GRADE_RULE = 2          # 등급 계산 방식 버전. 바꾸면 '등급 변화' 알림을 한 번 쉰다.
+GRADE_RULE = 3          # 등급 계산 방식 버전. 바꾸면 '등급 변화' 알림을 한 번 쉰다.
 HISTORY_PATH = os.path.join(os.path.dirname(__file__), "docs", "history.json")
 GRADE_NAMES = {          # (상, 중, 하)
     "보유": ("코어유지", "관심·단기", "비중조절 검토"),
@@ -419,20 +350,62 @@ def rule_grade(scores: dict, kind: str) -> str:
     return (top, mid, low)[tier]
 
 
-def apply_rules(brief: dict, holdings: dict, watchlist: dict, gate: dict):
-    """LLM이 준 수·재·실은 살리고, 차·시·등급은 코드 값으로 확정한다."""
+def fixed_scores(llm: dict, d: dict, gate: dict) -> dict:
+    """차·수·시는 데이터로, 재·실은 LLM 값으로 채운 채점표."""
+    d, llm = d or {}, llm or {}
+    ok = ("✅", "⚠️", "❌", "❓")
+    return {"차": chart_score(d), "수": (d.get("flow") or {}).get("sym", "❓"),
+            "재": llm.get("재") if llm.get("재") in ok else "❓",
+            "시": gate.get(_region(d["symbol"]), {}).get("sym", "❓") if d.get("symbol") else "❓",
+            "실": llm.get("실") if llm.get("실") in ok else "❓"}
+
+
+def pick_data(p: dict) -> dict:
+    """테마 후보의 실제 시세·수급. 종목을 확인하지 못하면 빈 값(❓)으로 둔다."""
+    sym = md.find_kr_symbol(p.get("name"))
+    if not sym:
+        t = (p.get("ticker") or "").strip().upper()
+        sym = t if _re.fullmatch(r"[A-Z]{1,5}(-[A-Z])?", t) else None
+    if not sym:
+        return {}
+    d = md.analyze(p["name"], sym, "테마")
+    if d.get("error"):
+        return {}
+    d["flow"] = md.flow(sym)
+    return d
+
+
+def apply_rules(brief: dict, holdings: dict, watchlist: dict, gate: dict, featured: dict = None):
+    """LLM이 준 재·실만 살리고, 차·수·시·등급은 코드 값으로 확정한다."""
     for sec, src, kind in (("holdings_scores", holdings, "보유"),
                            ("watchlist_scores", watchlist, "관심")):
         for it in brief.get(sec) or []:
             d = src.get(it.get("name")) or {}
-            sc = dict(it.get("scores") or {})
-            for k in ("수", "재", "실"):
-                if sc.get(k) not in ("✅", "⚠️", "❌", "❓"):
-                    sc[k] = "❓"
-            sc["차"] = chart_score(d)
-            sc["시"] = gate.get(_region(d.get("symbol", "")), {}).get("sym", "❓")
-            it["scores"] = sc
-            it["grade"] = rule_grade(sc, kind)
+            it["scores"] = fixed_scores(it.get("scores"), d, gate)
+            it["grade"] = rule_grade(it["scores"], kind)
+    feat = {d["name"]: d for d in (featured or {}).get("items") or []}
+    kept = []
+    for it in brief.get("stock_scores") or []:
+        d = feat.get(it.get("name"))
+        if d:                                                # 목록에 없는 종목을 지어내면 버린다
+            it["scores"] = fixed_scores(it.get("scores"), d, gate)
+            it["grade"] = rule_grade(it["scores"], "관심")
+            kept.append(it)
+    if "stock_scores" in brief:
+        brief["stock_scores"] = kept
+    owned = {n.split("(")[0] for n in list(holdings) + list(watchlist)}
+    for t in brief.get("theme_plays") or []:
+        picks = []
+        for p in t.get("picks") or []:
+            if (p.get("name") or "").split("(")[0].strip() in owned:
+                continue
+            d = pick_data(p)
+            p["scores"] = fixed_scores(p.get("scores"), d, gate)
+            p["meta"] = {k: d[k] for k in ("symbol", "last", "chg_pct", "as_of", "from_high_pct", "flow") if d.get(k) is not None}
+            picks.append(p)
+        for i, p in enumerate(picks):
+            p["rank"] = i + 1
+        t["picks"] = picks
     brief["gate"] = gate
     brief["grade_rule"] = GRADE_RULE
 
@@ -448,22 +421,22 @@ def _sig(g):
 
 
 def update_history(brief: dict, holdings: dict, watchlist: dict, date_str: str) -> dict:
-    """그날의 신호등과 종가를 기록하고, 과거 신호의 이후 수익률을 집계한다."""
+    """그날의 신호등을 기록하고, 과거 신호의 이후 수익률을 집계한다."""
     try:
         with open(HISTORY_PATH, encoding="utf-8") as f:
             hist = json.load(f)
     except Exception:
-        hist = {"rule": GRADE_RULE, "days": []}
+        hist = {}
     if hist.get("rule") != GRADE_RULE:                       # 채점 방식이 바뀌면 새로 쌓는다
         hist = {"rule": GRADE_RULE, "days": []}
 
     items = {}
     for sec, src in (("holdings_scores", holdings), ("watchlist_scores", watchlist)):
         for it in brief.get(sec) or []:
-            p = (src.get(it.get("name")) or {}).get("last")
+            d = src.get(it.get("name")) or {}
             s = _sig(it.get("grade"))
-            if p and s:
-                items[it["name"]] = {"s": s, "p": p}
+            if d.get("last") and d.get("as_of") and s:
+                items[it["name"]] = {"s": s, "p": d["last"], "d": d["as_of"], "y": d["symbol"]}
     if items and not brief.get("stale_parts"):
         hist["days"] = [d for d in hist["days"] if d.get("date") != date_str]
         hist["days"].append({"date": date_str, "items": items})
@@ -472,36 +445,64 @@ def update_history(brief: dict, holdings: dict, watchlist: dict, date_str: str) 
         os.makedirs(os.path.dirname(HISTORY_PATH), exist_ok=True)
         with open(HISTORY_PATH, "w", encoding="utf-8") as f:
             json.dump(hist, f, ensure_ascii=False, separators=(",", ":"))
+    try:
+        return build_track(hist)
+    except Exception as e:
+        print("성적표 계산 실패:", e)
+        return {}
 
-    days = hist["days"]
-    track = {"start": days[0]["date"] if days else None, "n_days": len(days), "horizons": {}}
-    parse = datetime.date.fromisoformat
-    for label, span in (("1주", 7), ("4주", 28)):
-        agg = {s: [] for s in ("🟢", "🟡", "🔴")}
-        for i, d0 in enumerate(days):
-            target = parse(d0["date"]) + datetime.timedelta(days=span)
-            d1 = next((d for d in days[i + 1:] if parse(d["date"]) >= target), None)
-            if not d1:
+
+def build_track(hist: dict) -> dict:
+    """신호가 나온 다음 거래일 종가에 샀다고 가정하고 1주·4주 뒤 수익률을 시장 지수와 비교한다.
+
+    같은 봉을 보고 나온 신호(주말·휴장 중복 갱신)는 한 번만 센다.
+    """
+    sigs = {}
+    for day in hist["days"]:
+        for name, a in day["items"].items():
+            if a.get("d") and a.get("y"):
+                sigs[(a["y"], a["d"])] = a["s"]
+    agg = {lab: {s: [] for s in ("🟢", "🟡", "🔴")} for lab in ("1주", "4주")}
+    for (sym, d), s in sigs.items():
+        c = md.history(sym)["Close"]
+        bench = md.history("^KS11" if md.is_kr(sym) else "^GSPC")["Close"]
+        after = c[c.index > d]
+        if md.session_open(sym, c.index[-1]):
+            after = after.iloc[:-1]                          # 끝나지 않은 장의 값은 성적에 넣지 않는다
+        for lab, n in (("1주", 5), ("4주", 20)):
+            if len(after) <= n:
                 continue
-            for name, a in d0["items"].items():
-                b = d1["items"].get(name)
-                if b and a.get("p") and b.get("p"):
-                    agg[a["s"]].append((b["p"] / a["p"] - 1) * 100)
-        res = {}
-        for s, v in agg.items():
-            if v:
-                res[s] = {"n": len(v), "avg": round(sum(v) / len(v), 2),
-                          "win": round(sum(1 for x in v if x > 0) / len(v) * 100)}
-        track["horizons"][label] = res
-    return track
+            t0, t1 = after.index[0], after.index[n]
+            b0, b1 = bench.asof(t0), bench.asof(t1)
+            r = (after.iloc[n] / after.iloc[0] - 1) * 100
+            agg[lab][s].append((r, r - (b1 / b0 - 1) * 100, t0))
+    out = {}
+    for lab, g in agg.items():
+        out[lab] = {s: {"n": len(v), "days": len({x[2] for x in v}),
+                        "avg": round(sum(x[0] for x in v) / len(v), 2),
+                        "ex": round(sum(x[1] for x in v) / len(v), 2),
+                        "win": round(sum(x[1] > 0 for x in v) / len(v) * 100)}
+                    for s, v in g.items() if v}
+    days = hist["days"]
+    return {"start": days[0]["date"] if days else None, "n_days": len(days),
+            "backfilled_to": hist.get("backfilled_to"), "horizons": out}
 
 
 # ── LLM 분석 ───────────────────────────────────────────────
 ANALYSIS_PROMPT = """너는 신중한 시장 애널리스트다. 아래 한미 증시 지표·뉴스·특징주 정량데이터를 바탕으로
 한국어 데일리 브리핑을 작성하라. 과장·단정 금지, 확률·시나리오·근거 중심으로.
 
+지금 시각과 장 상태: {status}
+장중인 시장은 '마감했다'고 쓰지 말고 '장중'이라고 밝혀라. 각 지표의 as_of가 그 값의 기준 날짜다. 날짜가 다른 값을 같은 날 일처럼 엮지 마라.
+
 지표:
 {data}
+
+코스피·코스닥 투자자별 순매수(억원, 실측):
+{flows}
+
+다음 거래일 예상 등락폭(최근 변동성으로 계산, pct=±%, level=최근 1년 중 위치):
+{forecast}
 
 최신 뉴스 (title=제목, body=기사 본문 발췌 — 있으면 반드시 읽어라):
 {news}
@@ -521,8 +522,8 @@ ANALYSIS_PROMPT = """너는 신중한 시장 애널리스트다. 아래 한미 �
 
 [종목 채점 프레임 — 차수재시실(차·수·재·시·실)]
 각 종목을 5축으로 채점한다. 기호: ✅충족 ⚠️부분 ❌미충족 ❓미확인.
-- 차(차트): 가격 위치·캔들·거래대금 회복. 정량 근거 → value_ratio, gap_today, gap_up_cnt, rebound, surge_cnt
-- 수(수급): 외인·기관 순매수 전환과 질. (무료 데이터 한계 시 ❓/뉴스 보조)
+- 차(차트): 20일선 위치·추세·RSI. 52주 고점 대비(from_high_pct)와 거래량(volume_ratio)을 해설에 활용
+- 수(수급): 지표의 flow 값. kind가 KR이면 외국인·기관 5일 순매수(foreign5·inst5, 억원)와 연속 일수(streak, 음수는 순매도), VOL이면 20일 상승일/하락일 거래량 비율(ratio)이며 외국인·기관 수급이 아니다
 - 재(재료): 구조적 재료·신규 촉매 여부·Tier. 뉴스로 판단
 - 시(시황): 시장 전체 환경. VIX·코스피 과열/안정으로 판단. **데이존·과열이면 ❌**
 - 실(실적): 실적 모멘텀·펀더멘털
@@ -561,7 +562,7 @@ ANALYSIS_PROMPT = """너는 신중한 시장 애널리스트다. 아래 한미 �
   "watchlist": ["주목 종목·섹터와 이유 2~3개"],
   "theme_plays": [
     {{"trigger":"감지된 호재·테마(예: HBM 수요 급증)","chain":"밸류체인 흐름(예: 메모리→후공정 장비→소재→전력기기)","picks":[
-      {{"rank":1,"name":"종목명","role":"밸류체인 내 위치","scores":{{"차":"✅","수":"⚠️","재":"✅","시":"❌","실":"✅"}},"reason":"이 종목이 더 유력한 비교 근거 1~2문장","caution":"리스크 1문장"}}
+      {{"rank":1,"name":"종목명(국내는 정식 상장명)","ticker":"미국 종목이면 티커, 국내면 빈 문자열","role":"밸류체인 내 위치","scores":{{"차":"✅","수":"⚠️","재":"✅","시":"❌","실":"✅"}},"reason":"이 종목이 더 유력한 비교 근거 1~2문장","caution":"리스크 1문장"}}
     ]}}
   ],
   "triggers": [
@@ -589,7 +590,7 @@ holdings_scores는 '내 보유 종목' 전체를 차수재시실로 채점한다
 holdings_scores와 watchlist_scores의 comment는 5축 중 핵심 2~3개 축을 '왜 그렇게 채점했는지' 구체적 근거로 3~4문장 작성하고, 마지막에 '오늘의 포인트'를 한 가지 짚어라. 포인트는 가능하면 정량 조건으로(나쁜 예: "수급을 지켜볼 것" / 좋은 예: "외인 순매수 2일 연속 여부와 21만원 지지 확인").
 watchlist_scores는 '관심 종목' 전체를 차수재시실로 채점한다.
 ETF(SCHD·SPY·VOO·SOXX·ITA 등)는 개별주와 달리 재료·실적 축을 '추종 지수·섹터 추세'로 해석해 채점하고, comment에 분산상품 특성과 어떤 섹터·지수에 노출되는지 명시하라.
-지표에 next_earnings(다가오는 실적 발표일)·d_left(남은 일수)·rev_qoq_pct(최근 분기 매출 증감)가 있으면 '실' 채점과 comment에 반영하라.
+지표에 next_earnings(다가오는 실적 발표일)·d_left(남은 일수)·rev_yoy_pct(전년 동기 대비 매출)·rev_qoq_pct(직전 분기 대비 매출)가 있으면 '실' 채점과 comment에 반영하라.
 실적 발표가 임박(d_left 7 이하)하면 caution에 '실적 발표 D-N 대기'를 명시하라.
 시황 게이트는 보유·관심 종목에도 동일 적용. 레버리지·테마성 종목은 caution에 구조적 리스크를 명시.
 미10년물금리·금·달러인덱스 동향을 매크로로 해석하라: 금리 상승은 성장주(반도체·테크)에 부담, 하락은 우호.
@@ -608,7 +609,10 @@ theme_plays는 오늘 뉴스·호재에서 포착되는 테마 1~2개에 대해,
 각 pick의 reason 마지막에 "확인 트리거: ..." 한 문장을 붙여라 — 진입 검토 전 확인할 정량 조건 1개(예: "확인 트리거: 마이크론向 공급계약 공시 발생", "확인 트리거: 외인 순매수 전환 + 거래대금 평균 2배"). 조건이 확인되기 전에는 '아이디어 단계'임을 전제한다.
 단, 매수 시점·진입 타이밍·'지금 사라'는 절대 쓰지 마라. 목표가도 단정하지 마라. 순위와 비교 근거까지만 제시하고 결정은 사용자 몫이다.
 모든 종목 표기는 매수 권유가 아니라 채점·분석 결과임을 전제로 한다.
-rev_qoq_pct는 '직전 분기 대비' 매출 증감이다. 전년 동기 대비로 서술하지 마라.
+실 채점은 rev_yoy_pct를 우선한다. rev_qoq_pct는 계절성이 섞이므로 그것만으로 ❌를 주지 마라. 두 값을 섞어 부르지 마라.
+volatility_outlook은 위 예상 등락폭 수치를 인용해 쓰고 level과 어긋나는 판정을 내리지 마라.
+
+문체: 짧은 존댓말 문장. 줄표(—, –)와 "축", "흐름", "결국" 같은 말은 쓰지 말고, 채점 항목은 "항목"이라고 부른다.
 
 [이번 호출의 과제]
 {task}"""
@@ -622,12 +626,12 @@ TASK_MARKET = ("위 JSON 형식 중 다음 키만 포함해 응답하라: " + ",
                ". holdings_scores와 watchlist_scores는 이번 응답에서 제외한다.")
 TASK_STOCKS = ("위 JSON 형식 중 holdings_scores와 watchlist_scores 두 키만 포함해 응답하라. "
                "보유 종목과 관심 종목을 하나도 빠뜨리지 말고 전부 채점하라.\n"
-               "차(차트)·시(시황)와 grade는 코드가 규칙으로 확정한다. 아래 확정값을 scores에 그대로 넣고, "
+               "차(차트)·수(수급)·시(시황)와 grade는 코드가 규칙으로 확정한다. 아래 확정값을 scores에 그대로 넣고, "
                "comment와 caution은 이 값과 모순되지 않게 써라. grade에는 빈 문자열을 넣고 comment에 등급 이름을 쓰지 마라.\n"
-               "시황 판정: {gate}\n종목별 차·시 확정값: {fixed}\n"
-               "네가 판단할 것은 수·재·실 세 항목이다. 직전 채점은 다음과 같다: {prev}\n"
+               "시황 판정: {gate}\n종목별 차·수·시 확정값: {fixed}\n"
+               "네가 판단할 것은 재·실 두 항목이다. 직전 채점은 다음과 같다: {prev}\n"
                "오늘 지표·뉴스에 바꿀 근거가 없으면 직전 값을 유지하고, 바꿨다면 comment에 그 근거를 한 문장으로 밝혀라. "
-               "외인·기관 수급 수치가 뉴스에 없으면 수는 ❓로 둔다.")
+               "수급 설명은 지표의 flow 수치만 인용하라.")
 
 
 _WORKING_MODEL = None
@@ -656,19 +660,16 @@ def _discover_models(api_key: str) -> list:
 def _gemini_json(prompt: str, api_key: str) -> dict:
     """Gemini REST 호출 → JSON dict. 실패하면 {"error": 사유}."""
     global _WORKING_MODEL
-    if _WORKING_MODEL:
-        models = [_WORKING_MODEL]
-    else:
-        models = []
-        for m in [GEMINI_MODEL] + _discover_models(api_key) + GEMINI_FALLBACKS:
-            if m and m not in models:
-                models.append(m)
+    models = []
+    for m in [_WORKING_MODEL, GEMINI_MODEL] + _discover_models(api_key) + GEMINI_FALLBACKS:
+        if m and m not in models:
+            models.append(m)
 
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}}
     last_err = "모델 없음"
     for model in models[:6]:
-        for attempt in range(3):
+        for attempt in range(2):
             try:
                 r = requests.post(f"{GEMINI_API}/models/{model}:generateContent",
                                   headers={"x-goog-api-key": api_key}, json=body, timeout=180)
@@ -681,9 +682,9 @@ def _gemini_json(prompt: str, api_key: str) -> dict:
                     if r.status_code == 429 and ("limit: 0" in r.text or "PerDay" in r.text):
                         print("무료 한도 없음 또는 일일 한도 소진 →", model)
                         break                               # 기다려도 소용없음, 다음 모델로
-                    if attempt == 2:
+                    if attempt == 1:
                         break
-                    wait = 30 * (attempt + 1)
+                    wait = 30
                     print(f"{model} 일시 오류({r.status_code}), {wait}s 대기 후 재시도")
                     time.sleep(wait)
                     continue
@@ -708,7 +709,8 @@ def _gemini_json(prompt: str, api_key: str) -> dict:
 
 
 def run_llm(data: dict, news: dict, featured: dict, holdings: dict, watchlist: dict,
-            prev_brief: dict = None, now_str: str = "", gate: dict = None) -> dict:
+            prev_brief: dict = None, now_str: str = "", gate: dict = None,
+            status: str = "", flows: dict = None, forecast: dict = None) -> dict:
     """시장 분석과 종목 채점을 두 번에 나눠 호출. 한쪽이 실패하면 직전 분석을 유지한다."""
     prev_brief = prev_brief or {}
     gate = gate or {}
@@ -718,6 +720,9 @@ def run_llm(data: dict, news: dict, featured: dict, holdings: dict, watchlist: d
 
     def build(task: str) -> str:
         return ANALYSIS_PROMPT.format(
+            status=status,
+            flows=json.dumps(flows or {}, ensure_ascii=False),
+            forecast=json.dumps(forecast or {}, ensure_ascii=False),
             data=json.dumps(data, ensure_ascii=False),
             news=json.dumps(news, ensure_ascii=False),
             featured=json.dumps(featured, ensure_ascii=False),
@@ -762,11 +767,12 @@ def run_llm(data: dict, news: dict, featured: dict, holdings: dict, watchlist: d
         for src in (holdings, watchlist):
             for name, d in src.items():
                 fixed[name] = {"차": chart_score(d),
+                               "수": (d.get("flow") or {}).get("sym", "❓"),
                                "시": gate.get(_region(d.get("symbol", "")), {}).get("sym", "❓")}
         for sec in STOCK_KEYS:
             for it in prev_brief.get(sec) or []:
                 sc = it.get("scores") or {}
-                prev[it.get("name")] = {k: sc.get(k, "❓") for k in ("수", "재", "실")}
+                prev[it.get("name")] = {k: sc.get(k, "❓") for k in ("재", "실")}
         stocks = _gemini_json(build(TASK_STOCKS.format(
             gate=json.dumps(gate, ensure_ascii=False),
             fixed=json.dumps(fixed, ensure_ascii=False),
@@ -833,14 +839,20 @@ def main():
     kst = datetime.timezone(datetime.timedelta(hours=9))
     now = datetime.datetime.now(kst)
 
-    metrics = {name: analyze_ticker(name, sym, "지표") for name, sym in TICKERS.items()}
-    metrics.update({name: analyze_ticker(name, sym, "ETF") for name, sym in ETF_TICKERS.items()})
+    metrics = {name: md.analyze(name, sym, "지표") for name, sym in TICKERS.items()}
+    metrics.update({name: md.analyze(name, sym, "ETF") for name, sym in ETF_TICKERS.items()})
 
     weekly = {
         "코스피":  fetch_weekly("^KS11", "코스피"),
         "나스닥":  fetch_weekly("^IXIC", "나스닥"),
         "S&P500": fetch_weekly("^GSPC", "S&P500"),
     }
+    forecast = {n: md.expected_range(md.history(s)["Close"])
+                for n, s in (("코스피", "^KS11"), ("S&P500", "^GSPC"), ("나스닥", "^IXIC"))}
+    flows = md.market_flows()
+    status = now.strftime("%Y-%m-%d %H:%M KST") + ", " + ", ".join(
+        f"{lab} {'장중' if metrics[k].get('live') else '마감'}({metrics[k].get('as_of', '날짜 미상')} 기준)"
+        for lab, k in (("한국", "KOSPI"), ("미국", "S&P500")))
     news = fetch_news()
     try:
         featured = screener.featured_stocks(top=8)
@@ -848,13 +860,15 @@ def main():
         featured = {"date": None, "items": [], "error": f"screener 오류: {e}"}
     holdings = {}
     for name, sym in HOLDINGS.items():
-        d = analyze_ticker(name, sym, "보유")
+        d = md.analyze(name, sym, "보유")
+        d["flow"] = md.flow(sym)
         d.update(fetch_earnings(sym))
         holdings[name] = d
 
     watchlist_stocks = {}
     for name, sym in WATCHLIST_TICKERS.items():
-        d = analyze_ticker(name, sym, "관심")
+        d = md.analyze(name, sym, "관심")
+        d["flow"] = md.flow(sym)
         d.update(fetch_earnings(sym))
         watchlist_stocks[name] = d
 
@@ -873,8 +887,9 @@ def main():
 
     gate = market_gate(metrics)
     brief = run_llm(metrics, news, featured, holdings, watchlist_stocks,
-                    prev_brief=prev_brief, now_str=now.strftime("%Y-%m-%d %H:%M KST"), gate=gate)
-    apply_rules(brief, holdings, watchlist_stocks, gate)
+                    prev_brief=prev_brief, now_str=now.strftime("%Y-%m-%d %H:%M KST"), gate=gate,
+                    status=status, flows=flows, forecast=forecast)
+    apply_rules(brief, holdings, watchlist_stocks, gate, featured)
     track = update_history(brief, holdings, watchlist_stocks, now.strftime("%Y-%m-%d"))
 
     # A. 등급 변화 감지 (직전 data.json과 신호등 비교)
@@ -903,6 +918,8 @@ def main():
         "updated_at": now.strftime("%Y-%m-%d %H:%M KST"),
         "metrics": metrics,
         "weekly": weekly,
+        "forecast": forecast,
+        "flows": flows,
         "news": news,
         "featured": featured,
         "holdings": holdings,
@@ -918,7 +935,8 @@ def main():
         json.dump(_clean(out), f, ensure_ascii=False, indent=2, allow_nan=False)
     print("saved:", OUT_PATH)
 
-    if "시장 분석" not in brief.get("stale_parts", []) and brief.get("us_summary"):
+    fresh = "시장 분석" not in brief.get("stale_parts", []) and brief.get("us_summary")
+    if fresh and guard.slot_of(prev_brief.get("market_at", "")) != guard.slot_of(brief.get("market_at", "")):
         notify_telegram(brief)
         notify_email(brief)
 

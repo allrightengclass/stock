@@ -1,22 +1,34 @@
 name: Daily Stock Briefing
 on:
   schedule:
-    - cron: "17 22 * * 0-5"   # 한국 월~토 07:17 (토요일은 미국 금요일 마감 반영)
-    - cron: "17 12 * * 1-5"   # 한국 월~금 21:17
+    # GitHub 예약은 몇 시간씩 밀린다. 넉넉히 걸어 두고 guard.py가 시간대당 한 번만 통과시킨다.
+    - cron: "23 17-21 * * *"        # 아침 갱신용 (한국 02:23~06:23 예약)
+    - cron: "47 22,23 * * *"        # 아침 갱신 보충 (한국 07:47, 08:47)
+    - cron: "11 3,5,7,8,10,12 * * *"  # 저녁 갱신용 (한국 12:11~21:11 예약)
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: briefing
+  cancel-in-progress: false
 jobs:
   briefing:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Check slot
+        id: guard
+        run: python3 guard.py
       - uses: actions/setup-python@v6
+        if: steps.guard.outputs.run == 'true'
         with:
           python-version: "3.11"
-      - name: Install deps
-        run: pip install -r requirements.txt
+          cache: pip
       - name: Generate briefing
+        if: steps.guard.outputs.run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -24,11 +36,15 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
-        run: python analyze.py
+        run: |
+          pip install -q -r requirements.txt
+          python analyze.py
       - name: Commit data
+        if: steps.guard.outputs.run == 'true'
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add docs/data.json docs/history.json
           git diff --staged --quiet || git commit -m "update briefing $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
           git push
