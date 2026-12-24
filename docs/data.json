@@ -1,53 +1,81 @@
 {
-  "updated_at": "2026-12-25 03:52 KST",
+  "updated_at": "2026-12-25 04:41 KST",
   "metrics": {
     "KOSPI": {
       "name": "KOSPI",
       "symbol": "^KS11",
       "group": "지표",
-      "last": 5223.44,
-      "chg_pct": 0.97,
+      "last": 5246.43,
+      "chg_pct": 0.44,
       "vol_annual": 45.0,
-      "range20_pct": 17.1,
-      "rsi": 40.1,
-      "ma20": 5182.11,
-      "trend": "하락/횡보"
+      "range20_pct": 12.3,
+      "rsi": 50.2,
+      "ma20": 5208.87,
+      "ma60": 5501.85,
+      "trend": "하락/횡보",
+      "from_high_pct": -42.4,
+      "pos52": 23,
+      "ret20_pct": 11.4,
+      "exp_pct": 2.89,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "KOSDAQ": {
       "name": "KOSDAQ",
       "symbol": "^KQ11",
       "group": "지표",
-      "last": 740.53,
-      "chg_pct": -0.5,
-      "vol_annual": 47.2,
-      "range20_pct": 15.8,
-      "rsi": 46.0,
-      "ma20": 728.87,
-      "trend": "하락/횡보"
+      "last": 737.23,
+      "chg_pct": -0.45,
+      "vol_annual": 47.4,
+      "range20_pct": 7.3,
+      "rsi": 58.3,
+      "ma20": 732.94,
+      "ma60": 741.65,
+      "trend": "하락/횡보",
+      "from_high_pct": -39.9,
+      "pos52": 17,
+      "ret20_pct": 12.4,
+      "exp_pct": 2.77,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "삼성전자": {
       "name": "삼성전자",
       "symbol": "005930.KS",
       "group": "지표",
-      "last": 180800.0,
-      "chg_pct": 1.06,
-      "vol_annual": 53.1,
-      "range20_pct": 17.3,
-      "rsi": 34.6,
-      "ma20": 183095.0,
-      "trend": "하락/횡보"
+      "last": 183900.0,
+      "chg_pct": 1.71,
+      "vol_annual": 53.3,
+      "range20_pct": 17.1,
+      "rsi": 45.7,
+      "ma20": 183725.0,
+      "ma60": 206511.67,
+      "trend": "하락/횡보",
+      "from_high_pct": -48.3,
+      "pos52": 31,
+      "ret20_pct": 7.4,
+      "exp_pct": 3.61,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "SK하이닉스": {
       "name": "SK하이닉스",
       "symbol": "000660.KS",
       "group": "지표",
-      "last": 1177000.0,
-      "chg_pct": -0.42,
-      "vol_annual": 72.8,
-      "range20_pct": 29.4,
-      "rsi": 35.3,
-      "ma20": 1213200.0,
-      "trend": "하락/횡보"
+      "last": 1175000.0,
+      "chg_pct": -0.17,
+      "vol_annual": 72.7,
+      "range20_pct": 20.5,
+      "rsi": 41.6,
+      "ma20": 1220300.0,
+      "ma60": 1284931.09,
+      "trend": "하락/횡보",
+      "from_high_pct": -59.0,
+      "pos52": 26,
+      "ret20_pct": 13.7,
+      "exp_pct": 4.56,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "S&P500": {
       "name": "S&P500",
@@ -59,7 +87,14 @@
       "range20_pct": 7.8,
       "rsi": 56.0,
       "ma20": 7241.39,
-      "trend": "하락/횡보"
+      "ma60": 7466.28,
+      "trend": "하락/횡보",
+      "from_high_pct": -5.0,
+      "pos52": 74,
+      "ret20_pct": 3.5,
+      "exp_pct": 1.48,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "나스닥": {
       "name": "나스닥",
@@ -71,7 +106,14 @@
       "range20_pct": 9.0,
       "rsi": 60.7,
       "ma20": 24252.34,
-      "trend": "하락/횡보"
+      "ma60": 25254.18,
+      "trend": "하락/횡보",
+      "from_high_pct": -8.7,
+      "pos52": 65,
+      "ret20_pct": 6.8,
+      "exp_pct": 1.94,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "다우": {
       "name": "다우",
@@ -83,7 +125,14 @@
       "range20_pct": 7.4,
       "rsi": 48.3,
       "ma20": 49932.53,
-      "trend": "하락/횡보"
+      "ma60": 51032.6,
+      "trend": "하락/횡보",
+      "from_high_pct": -7.0,
+      "pos52": 59,
+      "ret20_pct": 0.7,
+      "exp_pct": 1.22,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "반도체(SOXX)": {
       "name": "반도체(SOXX)",
@@ -95,7 +144,14 @@
       "range20_pct": 15.9,
       "rsi": 53.6,
       "ma20": 138.32,
-      "trend": "하락/횡보"
+      "ma60": 153.3,
+      "trend": "하락/횡보",
+      "from_high_pct": -34.9,
+      "pos52": 35,
+      "ret20_pct": 10.9,
+      "exp_pct": 4.62,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "엔비디아": {
       "name": "엔비디아",
@@ -107,7 +163,14 @@
       "range20_pct": 31.2,
       "rsi": 52.3,
       "ma20": 137.54,
-      "trend": "하락/횡보"
+      "ma60": 177.72,
+      "trend": "하락/횡보",
+      "from_high_pct": -40.6,
+      "pos52": 19,
+      "ret20_pct": -4.9,
+      "exp_pct": 5.94,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "VIX(공포지수)": {
       "name": "VIX(공포지수)",
@@ -119,31 +182,52 @@
       "range20_pct": 77.0,
       "rsi": 36.8,
       "ma20": 20.76,
-      "trend": "상승"
+      "ma60": 20.39,
+      "trend": "상승",
+      "from_high_pct": -58.7,
+      "pos52": 6,
+      "ret20_pct": -44.7,
+      "exp_pct": 12.3,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "미10년물금리": {
       "name": "미10년물금리",
       "symbol": "^TNX",
       "group": "지표",
       "last": 5.03,
-      "chg_pct": 0.0,
+      "chg_pct": 0.04,
       "vol_annual": 15.7,
       "range20_pct": 4.9,
-      "rsi": 50.8,
+      "rsi": 51.1,
       "ma20": 4.97,
-      "trend": "하락/횡보"
+      "ma60": 5.03,
+      "trend": "하락/횡보",
+      "from_high_pct": -5.3,
+      "pos52": 79,
+      "ret20_pct": 3.8,
+      "exp_pct": 0.98,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "원/달러": {
       "name": "원/달러",
       "symbol": "KRW=X",
       "group": "지표",
-      "last": 1333.4,
+      "last": 1333.38,
       "chg_pct": -0.22,
       "vol_annual": 9.7,
       "range20_pct": 3.2,
       "rsi": 59.6,
       "ma20": 1328.97,
-      "trend": "하락/횡보"
+      "ma60": 1335.01,
+      "trend": "하락/횡보",
+      "from_high_pct": -14.2,
+      "pos52": 9,
+      "ret20_pct": -0.7,
+      "exp_pct": 0.6,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "달러인덱스": {
       "name": "달러인덱스",
@@ -155,7 +239,14 @@
       "range20_pct": 2.5,
       "rsi": 62.4,
       "ma20": 105.42,
-      "trend": "상승"
+      "ma60": 103.44,
+      "trend": "상승",
+      "from_high_pct": -0.5,
+      "pos52": 95,
+      "ret20_pct": 2.3,
+      "exp_pct": 0.37,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "금(선물)": {
       "name": "금(선물)",
@@ -167,7 +258,14 @@
       "range20_pct": 5.4,
       "rsi": 37.4,
       "ma20": 3701.38,
-      "trend": "하락/횡보"
+      "ma60": 3903.17,
+      "trend": "하락/횡보",
+      "from_high_pct": -31.4,
+      "pos52": 7,
+      "ret20_pct": 3.1,
+      "exp_pct": 1.64,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "KODEX200": {
       "name": "KODEX200",
@@ -179,7 +277,14 @@
       "range20_pct": 13.3,
       "rsi": 48.1,
       "ma20": 81252.75,
-      "trend": "하락/횡보"
+      "ma60": 86410.74,
+      "trend": "하락/횡보",
+      "from_high_pct": -44.9,
+      "pos52": 26,
+      "ret20_pct": 11.0,
+      "exp_pct": 3.11,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "TIGER미국S&P500": {
       "name": "TIGER미국S&P500",
@@ -191,7 +296,14 @@
       "range20_pct": 6.1,
       "rsi": 57.9,
       "ma20": 23871.0,
-      "trend": "하락/횡보"
+      "ma60": 24711.83,
+      "trend": "하락/횡보",
+      "from_high_pct": -14.7,
+      "pos52": 25,
+      "ret20_pct": 2.0,
+      "exp_pct": 1.13,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "KODEX반도체": {
       "name": "KODEX반도체",
@@ -203,7 +315,14 @@
       "range20_pct": 16.3,
       "rsi": 44.9,
       "ma20": 91004.75,
-      "trend": "하락/횡보"
+      "ma60": 103167.83,
+      "trend": "하락/횡보",
+      "from_high_pct": -52.7,
+      "pos52": 24,
+      "ret20_pct": 9.7,
+      "exp_pct": 4.32,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "QQQ(나스닥100)": {
       "name": "QQQ(나스닥100)",
@@ -215,7 +334,14 @@
       "range20_pct": 8.9,
       "rsi": 60.2,
       "ma20": 656.12,
-      "trend": "하락/횡보"
+      "ma60": 684.3,
+      "trend": "하락/횡보",
+      "from_high_pct": -10.2,
+      "pos52": 62,
+      "ret20_pct": 7.6,
+      "exp_pct": 2.13,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "SMH(미반도체)": {
       "name": "SMH(미반도체)",
@@ -227,7 +353,14 @@
       "range20_pct": 14.9,
       "rsi": 52.5,
       "ma20": 441.57,
-      "trend": "하락/횡보"
+      "ma60": 497.83,
+      "trend": "하락/횡보",
+      "from_high_pct": -32.8,
+      "pos52": 29,
+      "ret20_pct": 6.5,
+      "exp_pct": 4.34,
+      "as_of": "2026-12-24",
+      "live": false
     },
     "ARKK(혁신)": {
       "name": "ARKK(혁신)",
@@ -239,32 +372,39 @@
       "range20_pct": 12.6,
       "rsi": 63.6,
       "ma20": 72.8,
-      "trend": "하락/횡보"
+      "ma60": 77.83,
+      "trend": "하락/횡보",
+      "from_high_pct": -16.8,
+      "pos52": 47,
+      "ret20_pct": 14.6,
+      "exp_pct": 2.84,
+      "as_of": "2026-12-24",
+      "live": false
     }
   },
   "weekly": {
     "코스피": {
       "name": "코스피",
       "dates": [
-        "12/17",
         "12/18",
         "12/21",
         "12/22",
-        "12/23"
+        "12/23",
+        "12/24"
       ],
       "close": [
-        5153.66,
         5150.48,
         5290.34,
         5173.41,
-        5223.44
+        5223.44,
+        5246.43
       ],
       "chg": [
-        2.26,
         -0.06,
         2.72,
         -2.21,
-        0.97
+        0.97,
+        0.44
       ]
     },
     "나스닥": {
@@ -314,6 +454,49 @@
         0.82,
         0.71
       ]
+    }
+  },
+  "forecast": {
+    "코스피": {
+      "pct": 2.89,
+      "low": 5095.0,
+      "high": 5397.86,
+      "hit": 69,
+      "n": 120,
+      "level": "낮음",
+      "rank": 22
+    },
+    "S&P500": {
+      "pct": 1.48,
+      "low": 7320.95,
+      "high": 7540.91,
+      "hit": 73,
+      "n": 120,
+      "level": "높음",
+      "rank": 91
+    },
+    "나스닥": {
+      "pct": 1.94,
+      "low": 24697.72,
+      "high": 25676.58,
+      "hit": 69,
+      "n": 120,
+      "level": "높음",
+      "rank": 91
+    }
+  },
+  "flows": {
+    "KOSPI": {
+      "date": "2026-12-24",
+      "foreign": -3987,
+      "inst": 15421,
+      "personal": -11889
+    },
+    "KOSDAQ": {
+      "date": "2026-12-24",
+      "foreign": 388,
+      "inst": -494,
+      "personal": 529
     }
   },
   "news": {
@@ -375,12 +558,12 @@
         "source": "매일경제 마켓"
       },
       {
-        "title": "SK하이닉스, AI에 13조 원 투자…‘제2의 엔비디아’ 될까 - KBS 뉴스",
-        "source": "KBS 뉴스"
-      },
-      {
         "title": "SK하이닉스 ”AI 생태계 키운다“…13.4조원 AI·반도체 펀드에 출자 - JTBC",
         "source": "JTBC"
+      },
+      {
+        "title": "SK하이닉스, AI·반도체 펀드에 13조4000억원 출자…글로벌 AI 생태계 투자 확대 - 인공지능신문",
+        "source": "인공지능신문"
       }
     ],
     "환율·금리": [
@@ -411,12 +594,12 @@
         "source": "경북매일"
       },
       {
-        "title": "네타냐후 퇴진이 불러온 ‘유가 하락’ … 내년 한국 증시 대반격 촉매제 - 매일경제",
-        "source": "매일경제"
-      },
-      {
         "title": "[인도증시] 美 근원 물가 압력·유가 변동성에 약세…2개월 만에 최대 주간 낙폭 - 뉴스핌",
         "source": "뉴스핌"
+      },
+      {
+        "title": "네타냐후 퇴진이 불러온 ‘유가 하락’ … 내년 한국 증시 대반격 촉매제 - 매일경제",
+        "source": "매일경제"
       },
       {
         "title": "유가 상승에 증시 충격…코스피·코스닥 5%대 하락 마감 - KBS 뉴스",
@@ -454,6 +637,11 @@
         "body": "(서울=연합뉴스) 이지헌 기자 = 미·중 무역휴전 6개월 연장 소식에 투자자들이 안도하면서 24일 코스피가 소폭 상승세로 마감했다."
       },
       {
+        "title": "뉴욕증시, 일제히 상승 마감…'산타랠리' 기대감(종합) - 연합뉴스",
+        "source": "연합뉴스",
+        "body": "(뉴욕=연합뉴스) 김연숙 특파원 = 24일(현지시간) 미국 뉴욕증시는 '산타 랠리' 기대감 속에 일제히 상승 마감했다."
+      },
+      {
         "title": "뉴욕증시, 일제히 상승 마감…'산타랠리' 기대감 - 연합뉴스",
         "source": "연합뉴스",
         "body": "(뉴욕=연합뉴스) 김연숙 특파원 = 24일(현지시간) 미국 뉴욕증시는 '산타 랠리' 기대감 속에 일제히 상승 마감했다."
@@ -470,92 +658,414 @@
       {
         "title": "외국인 던지고 기관 받았다…코스피 좌우하는 수급의 힘 - 한국경제",
         "source": "한국경제"
-      },
-      {
-        "title": "[표] 주간 코스닥 외국인 순매수도 상위종목 - 연합뉴스",
-        "source": "연합뉴스"
       }
     ]
   },
   "featured": {
-    "date": "20261224",
-    "items": []
+    "date": "2026-12-24",
+    "items": [
+      {
+        "name": "삼성전자",
+        "symbol": "005930.KS",
+        "group": "특징주",
+        "last": 183900.0,
+        "chg_pct": 1.71,
+        "vol_annual": 53.3,
+        "range20_pct": 17.1,
+        "rsi": 45.7,
+        "ma20": 183725.0,
+        "ma60": 206511.67,
+        "trend": "하락/횡보",
+        "from_high_pct": -48.3,
+        "pos52": 31,
+        "ret20_pct": 7.4,
+        "exp_pct": 3.61,
+        "as_of": "2026-12-24",
+        "live": false,
+        "value_eok": 21537,
+        "volume_ratio": 0.67,
+        "flow": {
+          "sym": "⚠️",
+          "kind": "KR",
+          "as_of": "2026-12-24",
+          "foreign5": -7649,
+          "inst5": 13545,
+          "foreign_streak": -1,
+          "inst_streak": 4
+        }
+      },
+      {
+        "name": "SK하이닉스",
+        "symbol": "000660.KS",
+        "group": "특징주",
+        "last": 1175000.0,
+        "chg_pct": -0.17,
+        "vol_annual": 72.7,
+        "range20_pct": 20.5,
+        "rsi": 41.6,
+        "ma20": 1220300.0,
+        "ma60": 1284931.09,
+        "trend": "하락/횡보",
+        "from_high_pct": -59.0,
+        "pos52": 26,
+        "ret20_pct": 13.7,
+        "exp_pct": 4.56,
+        "as_of": "2026-12-24",
+        "live": false,
+        "value_eok": 21523,
+        "volume_ratio": 0.53,
+        "flow": {
+          "sym": "⚠️",
+          "kind": "KR",
+          "as_of": "2026-12-24",
+          "foreign5": -3956,
+          "inst5": 10410,
+          "foreign_streak": -1,
+          "inst_streak": 2
+        }
+      },
+      {
+        "name": "엔키화이트햇",
+        "symbol": "0091L0.KQ",
+        "group": "특징주",
+        "last": 99600.0,
+        "chg_pct": 3.0,
+        "vol_annual": 204.9,
+        "range20_pct": 77.9,
+        "rsi": null,
+        "ma20": 79010.0,
+        "ma60": null,
+        "trend": "하락/횡보",
+        "from_high_pct": 0.0,
+        "pos52": 100,
+        "ret20_pct": null,
+        "exp_pct": 24.31,
+        "as_of": "2026-12-24",
+        "live": false,
+        "value_eok": 7680,
+        "volume_ratio": null,
+        "flow": {
+          "sym": "❌",
+          "kind": "KR",
+          "as_of": "2026-12-24",
+          "foreign5": -80,
+          "inst5": -8,
+          "foreign_streak": -1,
+          "inst_streak": -1
+        }
+      },
+      {
+        "name": "현대차",
+        "symbol": "005380.KS",
+        "group": "특징주",
+        "last": 326000.0,
+        "chg_pct": 3.0,
+        "vol_annual": 63.3,
+        "range20_pct": 23.0,
+        "rsi": 83.0,
+        "ma20": 281625.0,
+        "ma60": 287611.73,
+        "trend": "하락/횡보",
+        "from_high_pct": -55.8,
+        "pos52": 16,
+        "ret20_pct": 27.1,
+        "exp_pct": 4.3,
+        "as_of": "2026-12-24",
+        "live": false,
+        "value_eok": 4230,
+        "volume_ratio": 1.95,
+        "flow": {
+          "sym": "✅",
+          "kind": "KR",
+          "as_of": "2026-12-24",
+          "foreign5": 505,
+          "inst5": 1719,
+          "foreign_streak": -3,
+          "inst_streak": 5
+        }
+      },
+      {
+        "name": "아주IB투자",
+        "symbol": "027360.KQ",
+        "group": "특징주",
+        "last": 5090.0,
+        "chg_pct": 23.54,
+        "vol_annual": 113.2,
+        "range20_pct": 78.0,
+        "rsi": 80.2,
+        "ma20": 3598.75,
+        "ma60": 3070.58,
+        "trend": "상승",
+        "from_high_pct": -72.8,
+        "pos52": 17,
+        "ret20_pct": 97.3,
+        "exp_pct": 7.86,
+        "as_of": "2026-12-24",
+        "live": false,
+        "value_eok": 3363,
+        "volume_ratio": 8.22,
+        "flow": {
+          "sym": "✅",
+          "kind": "KR",
+          "as_of": "2026-12-24",
+          "foreign5": 34,
+          "inst5": 14,
+          "foreign_streak": 1,
+          "inst_streak": 2
+        }
+      },
+      {
+        "name": "LG씨엔에스",
+        "symbol": "064400.KS",
+        "group": "특징주",
+        "last": 104700.0,
+        "chg_pct": 6.95,
+        "vol_annual": 89.9,
+        "range20_pct": 45.4,
+        "rsi": 77.9,
+        "ma20": 90120.0,
+        "ma60": 78045.0,
+        "trend": "상승",
+        "from_high_pct": -26.4,
+        "pos52": 57,
+        "ret20_pct": 58.6,
+        "exp_pct": 5.16,
+        "as_of": "2026-12-24",
+        "live": false,
+        "value_eok": 2795,
+        "volume_ratio": 1.21,
+        "flow": {
+          "sym": "✅",
+          "kind": "KR",
+          "as_of": "2026-12-24",
+          "foreign5": 888,
+          "inst5": 544,
+          "foreign_streak": 4,
+          "inst_streak": 1
+        }
+      },
+      {
+        "name": "삼성전기",
+        "symbol": "009150.KS",
+        "group": "특징주",
+        "last": 932000.0,
+        "chg_pct": 0.32,
+        "vol_annual": 77.4,
+        "range20_pct": 29.1,
+        "rsi": 45.0,
+        "ma20": 948350.0,
+        "ma60": 1061583.33,
+        "trend": "하락/횡보",
+        "from_high_pct": -58.9,
+        "pos52": 34,
+        "ret20_pct": 18.9,
+        "exp_pct": 5.28,
+        "as_of": "2026-12-24",
+        "live": false,
+        "value_eok": 2277,
+        "volume_ratio": 0.33,
+        "flow": {
+          "sym": "⚠️",
+          "kind": "KR",
+          "as_of": "2026-12-24",
+          "foreign5": -710,
+          "inst5": 639,
+          "foreign_streak": 1,
+          "inst_streak": 1
+        }
+      },
+      {
+        "name": "삼성에스디에스",
+        "symbol": "018260.KS",
+        "group": "특징주",
+        "last": 305500.0,
+        "chg_pct": 5.34,
+        "vol_annual": 63.8,
+        "range20_pct": 51.6,
+        "rsi": 72.6,
+        "ma20": 264375.0,
+        "ma60": 228053.33,
+        "trend": "상승",
+        "from_high_pct": -15.6,
+        "pos52": 74,
+        "ret20_pct": 58.2,
+        "exp_pct": 4.53,
+        "as_of": "2026-12-24",
+        "live": false,
+        "value_eok": 2190,
+        "volume_ratio": 1.22,
+        "flow": {
+          "sym": "✅",
+          "kind": "KR",
+          "as_of": "2026-12-24",
+          "foreign5": 63,
+          "inst5": 549,
+          "foreign_streak": -1,
+          "inst_streak": 1
+        }
+      }
+    ]
   },
   "holdings": {
     "삼성전자": {
       "name": "삼성전자",
       "symbol": "005930.KS",
       "group": "보유",
-      "last": 180800.0,
-      "chg_pct": 1.06,
-      "vol_annual": 53.1,
-      "range20_pct": 17.3,
-      "rsi": 34.6,
-      "ma20": 183095.0,
+      "last": 183900.0,
+      "chg_pct": 1.71,
+      "vol_annual": 53.3,
+      "range20_pct": 17.1,
+      "rsi": 45.7,
+      "ma20": 183725.0,
+      "ma60": 206511.67,
       "trend": "하락/횡보",
+      "from_high_pct": -48.3,
+      "pos52": 31,
+      "ret20_pct": 7.4,
+      "exp_pct": 3.61,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "⚠️",
+        "kind": "KR",
+        "as_of": "2026-12-24",
+        "foreign5": -7649,
+        "inst5": 13545,
+        "foreign_streak": -1,
+        "inst_streak": 4
+      },
       "next_earnings": "2027-01-27",
       "d_left": 33,
-      "rev_qoq_pct": 13.9
+      "rev_qoq_pct": 13.9,
+      "rev_yoy_pct": 126.9
     },
     "SK하이닉스": {
       "name": "SK하이닉스",
       "symbol": "000660.KS",
       "group": "보유",
-      "last": 1177000.0,
-      "chg_pct": -0.42,
-      "vol_annual": 72.8,
-      "range20_pct": 29.4,
-      "rsi": 35.3,
-      "ma20": 1213200.0,
+      "last": 1175000.0,
+      "chg_pct": -0.17,
+      "vol_annual": 72.7,
+      "range20_pct": 20.5,
+      "rsi": 41.6,
+      "ma20": 1220300.0,
+      "ma60": 1284931.09,
       "trend": "하락/횡보",
+      "from_high_pct": -59.0,
+      "pos52": 26,
+      "ret20_pct": 13.7,
+      "exp_pct": 4.56,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "⚠️",
+        "kind": "KR",
+        "as_of": "2026-12-24",
+        "foreign5": -3956,
+        "inst5": 10410,
+        "foreign_streak": -1,
+        "inst_streak": 2
+      },
       "next_earnings": "2027-01-27",
       "d_left": 33,
-      "rev_qoq_pct": 31.9
+      "rev_qoq_pct": 31.9,
+      "rev_yoy_pct": 327.9
     },
     "현대차": {
       "name": "현대차",
       "symbol": "005380.KS",
       "group": "보유",
-      "last": 316500.0,
-      "chg_pct": 0.16,
-      "vol_annual": 65.5,
-      "range20_pct": 23.4,
-      "rsi": 71.1,
-      "ma20": 278150.0,
+      "last": 326000.0,
+      "chg_pct": 3.0,
+      "vol_annual": 63.3,
+      "range20_pct": 23.0,
+      "rsi": 83.0,
+      "ma20": 281625.0,
+      "ma60": 287611.73,
       "trend": "하락/횡보",
+      "from_high_pct": -55.8,
+      "pos52": 16,
+      "ret20_pct": 27.1,
+      "exp_pct": 4.3,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "✅",
+        "kind": "KR",
+        "as_of": "2026-12-24",
+        "foreign5": 505,
+        "inst5": 1719,
+        "foreign_streak": -3,
+        "inst_streak": 5
+      },
       "next_earnings": "2027-01-28",
       "d_left": 34,
-      "rev_qoq_pct": -8.3
+      "rev_qoq_pct": -8.3,
+      "rev_yoy_pct": -3.4
     },
     "현대모비스": {
       "name": "현대모비스",
       "symbol": "012330.KS",
       "group": "보유",
-      "last": 444500.0,
-      "chg_pct": -1.33,
-      "vol_annual": 65.4,
-      "range20_pct": 36.7,
-      "rsi": 78.3,
-      "ma20": 376425.0,
+      "last": 461000.0,
+      "chg_pct": 3.71,
+      "vol_annual": 60.3,
+      "range20_pct": 37.2,
+      "rsi": 86.4,
+      "ma20": 383000.0,
+      "ma60": 361116.67,
       "trend": "상승",
+      "from_high_pct": -39.8,
+      "pos52": 33,
+      "ret20_pct": 39.9,
+      "exp_pct": 4.31,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "⚠️",
+        "kind": "KR",
+        "as_of": "2026-12-24",
+        "foreign5": -1176,
+        "inst5": 3162,
+        "foreign_streak": -2,
+        "inst_streak": 12
+      },
       "next_earnings": "2027-01-27",
       "d_left": 33,
-      "rev_qoq_pct": -3.7
+      "rev_qoq_pct": -3.7,
+      "rev_yoy_pct": 4.6
     },
     "LG이노텍": {
       "name": "LG이노텍",
       "symbol": "011070.KS",
       "group": "보유",
-      "last": 343500.0,
-      "chg_pct": 2.23,
-      "vol_annual": 85.7,
-      "range20_pct": 34.4,
-      "rsi": 53.7,
-      "ma20": 315725.0,
+      "last": 370000.0,
+      "chg_pct": 7.71,
+      "vol_annual": 85.9,
+      "range20_pct": 34.3,
+      "rsi": 73.1,
+      "ma20": 321450.0,
+      "ma60": 354725.0,
       "trend": "하락/횡보",
+      "from_high_pct": -75.8,
+      "pos52": 11,
+      "ret20_pct": 44.8,
+      "exp_pct": 5.21,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "⚠️",
+        "kind": "KR",
+        "as_of": "2026-12-24",
+        "foreign5": -209,
+        "inst5": 322,
+        "foreign_streak": -1,
+        "inst_streak": 6
+      },
       "next_earnings": "2027-01-25",
       "d_left": 31,
-      "rev_qoq_pct": 15.2
+      "rev_qoq_pct": 15.2,
+      "rev_yoy_pct": 18.6
     },
     "애플": {
       "name": "애플",
@@ -567,10 +1077,23 @@
       "range20_pct": 9.8,
       "rsi": 49.8,
       "ma20": 343.42,
+      "ma60": 344.1,
       "trend": "하락/횡보",
+      "from_high_pct": -3.6,
+      "pos52": 89,
+      "ret20_pct": -2.8,
+      "exp_pct": 1.36,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "❌",
+        "kind": "VOL",
+        "ratio": 0.77
+      },
       "next_earnings": "2027-01-28",
       "d_left": 34,
-      "rev_qoq_pct": 4.6
+      "rev_qoq_pct": 4.6,
+      "rev_yoy_pct": 11.7
     },
     "엔비디아": {
       "name": "엔비디아",
@@ -582,8 +1105,21 @@
       "range20_pct": 31.2,
       "rsi": 52.3,
       "ma20": 137.54,
+      "ma60": 177.72,
       "trend": "하락/횡보",
-      "rev_qoq_pct": 20.4
+      "from_high_pct": -40.6,
+      "pos52": 19,
+      "ret20_pct": -4.9,
+      "exp_pct": 5.94,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "✅",
+        "kind": "VOL",
+        "ratio": 1.22
+      },
+      "rev_qoq_pct": 20.4,
+      "rev_yoy_pct": 103.2
     },
     "알파벳": {
       "name": "알파벳",
@@ -595,10 +1131,23 @@
       "range20_pct": 14.2,
       "rsi": 56.5,
       "ma20": 282.66,
+      "ma60": 301.68,
       "trend": "하락/횡보",
+      "from_high_pct": -27.1,
+      "pos52": 22,
+      "ret20_pct": 7.3,
+      "exp_pct": 2.52,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "⚠️",
+        "kind": "VOL",
+        "ratio": 1.18
+      },
       "next_earnings": "2027-02-03",
       "d_left": 40,
-      "rev_qoq_pct": 6.5
+      "rev_qoq_pct": 6.5,
+      "rev_yoy_pct": 24.7
     },
     "아마존": {
       "name": "아마존",
@@ -610,10 +1159,23 @@
       "range20_pct": 9.7,
       "rsi": 72.0,
       "ma20": 259.69,
+      "ma60": 257.35,
       "trend": "상승",
+      "from_high_pct": -3.5,
+      "pos52": 88,
+      "ret20_pct": 12.2,
+      "exp_pct": 2.02,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "✅",
+        "kind": "VOL",
+        "ratio": 1.86
+      },
       "next_earnings": "2027-02-04",
       "d_left": 41,
-      "rev_qoq_pct": 0.7
+      "rev_qoq_pct": 0.7,
+      "rev_yoy_pct": 12.1
     },
     "TSMC": {
       "name": "TSMC",
@@ -625,10 +1187,23 @@
       "range20_pct": 18.8,
       "rsi": 46.2,
       "ma20": 347.82,
+      "ma60": 389.04,
       "trend": "하락/횡보",
+      "from_high_pct": -28.1,
+      "pos52": 28,
+      "ret20_pct": 2.0,
+      "exp_pct": 3.84,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "⚠️",
+        "kind": "VOL",
+        "ratio": 1.0
+      },
       "next_earnings": "2027-01-14",
       "d_left": 20,
-      "rev_qoq_pct": 17.6
+      "rev_qoq_pct": 17.6,
+      "rev_yoy_pct": 50.9
     },
     "마이크로소프트": {
       "name": "마이크로소프트",
@@ -640,10 +1215,23 @@
       "range20_pct": 16.7,
       "rsi": 56.6,
       "ma20": 456.63,
+      "ma60": 500.63,
       "trend": "하락/횡보",
+      "from_high_pct": -15.9,
+      "pos52": 57,
+      "ret20_pct": -4.8,
+      "exp_pct": 2.2,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "⚠️",
+        "kind": "VOL",
+        "ratio": 1.08
+      },
       "next_earnings": "2027-01-27",
       "d_left": 33,
-      "rev_qoq_pct": 2.5
+      "rev_qoq_pct": 2.5,
+      "rev_yoy_pct": 18.8
     },
     "테슬라": {
       "name": "테슬라",
@@ -655,10 +1243,23 @@
       "range20_pct": 22.1,
       "rsi": 42.8,
       "ma20": 385.5,
+      "ma60": 381.47,
       "trend": "상승",
+      "from_high_pct": -17.2,
+      "pos52": 54,
+      "ret20_pct": 3.5,
+      "exp_pct": 3.45,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "✅",
+        "kind": "VOL",
+        "ratio": 1.36
+      },
       "next_earnings": "2027-01-27",
       "d_left": 33,
-      "rev_qoq_pct": -0.7
+      "rev_qoq_pct": -0.7,
+      "rev_yoy_pct": -0.2
     },
     "스페이스X": {
       "name": "스페이스X",
@@ -670,10 +1271,23 @@
       "range20_pct": 21.0,
       "rsi": 77.5,
       "ma20": 143.35,
+      "ma60": 144.87,
       "trend": "하락/횡보",
+      "from_high_pct": -26.6,
+      "pos52": 45,
+      "ret20_pct": 21.7,
+      "exp_pct": 3.15,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "✅",
+        "kind": "VOL",
+        "ratio": 2.57
+      },
       "next_earnings": "2027-02-09",
       "d_left": 46,
-      "rev_qoq_pct": 86.5
+      "rev_qoq_pct": 86.5,
+      "rev_yoy_pct": 161.4
     },
     "팔란티어": {
       "name": "팔란티어",
@@ -685,10 +1299,23 @@
       "range20_pct": 23.6,
       "rsi": 75.8,
       "ma20": 187.02,
+      "ma60": 183.5,
       "trend": "상승",
+      "from_high_pct": -0.4,
+      "pos52": 99,
+      "ret20_pct": 27.2,
+      "exp_pct": 3.44,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "✅",
+        "kind": "VOL",
+        "ratio": 1.6
+      },
       "next_earnings": "2027-02-01",
       "d_left": 38,
-      "rev_qoq_pct": 19.5
+      "rev_qoq_pct": 19.5,
+      "rev_yoy_pct": 95.9
     },
     "인텔": {
       "name": "인텔",
@@ -700,10 +1327,23 @@
       "range20_pct": 22.9,
       "rsi": 47.3,
       "ma20": 57.15,
+      "ma60": 72.33,
       "trend": "하락/횡보",
+      "from_high_pct": -59.5,
+      "pos52": 20,
+      "ret20_pct": 4.8,
+      "exp_pct": 5.37,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "✅",
+        "kind": "VOL",
+        "ratio": 1.44
+      },
       "next_earnings": "2027-01-28",
       "d_left": 34,
-      "rev_qoq_pct": 2.4
+      "rev_qoq_pct": 2.4,
+      "rev_yoy_pct": 20.9
     },
     "넷플릭스": {
       "name": "넷플릭스",
@@ -715,10 +1355,23 @@
       "range20_pct": 13.1,
       "rsi": 76.7,
       "ma20": 60.9,
+      "ma60": 63.57,
       "trend": "하락/횡보",
+      "from_high_pct": -39.2,
+      "pos52": 17,
+      "ret20_pct": 10.4,
+      "exp_pct": 1.99,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "✅",
+        "kind": "VOL",
+        "ratio": 2.55
+      },
       "next_earnings": "2027-01-21",
       "d_left": 27,
-      "rev_qoq_pct": 2.5
+      "rev_qoq_pct": 2.5,
+      "rev_yoy_pct": 11.8
     },
     "엑슨모빌": {
       "name": "엑슨모빌",
@@ -730,10 +1383,23 @@
       "range20_pct": 11.4,
       "rsi": 46.6,
       "ma20": 157.77,
+      "ma60": 165.81,
       "trend": "하락/횡보",
+      "from_high_pct": -13.9,
+      "pos52": 63,
+      "ret20_pct": 1.3,
+      "exp_pct": 1.79,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "✅",
+        "kind": "VOL",
+        "ratio": 2.59
+      },
       "next_earnings": "2027-01-29",
       "d_left": 35,
-      "rev_qoq_pct": -3.5
+      "rev_qoq_pct": -3.5,
+      "rev_yoy_pct": 32.6
     },
     "스타벅스": {
       "name": "스타벅스",
@@ -745,10 +1411,23 @@
       "range20_pct": 9.3,
       "rsi": 43.6,
       "ma20": 106.25,
+      "ma60": 103.0,
       "trend": "상승",
+      "from_high_pct": -3.0,
+      "pos52": 88,
+      "ret20_pct": -1.0,
+      "exp_pct": 1.67,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "⚠️",
+        "kind": "VOL",
+        "ratio": 1.12
+      },
       "next_earnings": "2027-01-27",
       "d_left": 33,
-      "rev_qoq_pct": -1.9
+      "rev_qoq_pct": -1.9,
+      "rev_yoy_pct": -4.5
     }
   },
   "watchlist_stocks": {
@@ -762,10 +1441,23 @@
       "range20_pct": 8.7,
       "rsi": 27.3,
       "ma20": 1369.58,
+      "ma60": 1329.3,
       "trend": "상승",
+      "from_high_pct": -6.5,
+      "pos52": 84,
+      "ret20_pct": -3.0,
+      "exp_pct": 1.5,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "❌",
+        "kind": "VOL",
+        "ratio": 0.68
+      },
       "next_earnings": "2027-02-03",
       "d_left": 40,
-      "rev_qoq_pct": 6.2
+      "rev_qoq_pct": 6.2,
+      "rev_yoy_pct": 38.6
     },
     "JP모건(JPM)": {
       "name": "JP모건(JPM)",
@@ -777,10 +1469,23 @@
       "range20_pct": 11.9,
       "rsi": 43.8,
       "ma20": 309.69,
+      "ma60": 325.71,
       "trend": "하락/횡보",
+      "from_high_pct": -14.3,
+      "pos52": 39,
+      "ret20_pct": -1.7,
+      "exp_pct": 1.5,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "⚠️",
+        "kind": "VOL",
+        "ratio": 1.05
+      },
       "next_earnings": "2027-01-14",
       "d_left": 20,
-      "rev_qoq_pct": -12.5
+      "rev_qoq_pct": -12.5,
+      "rev_yoy_pct": 8.1
     },
     "P&G(PG)": {
       "name": "P&G(PG)",
@@ -792,10 +1497,23 @@
       "range20_pct": 3.0,
       "rsi": 52.0,
       "ma20": 174.13,
+      "ma60": 165.23,
       "trend": "상승",
+      "from_high_pct": -0.3,
+      "pos52": 99,
+      "ret20_pct": 1.9,
+      "exp_pct": 0.95,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "✅",
+        "kind": "VOL",
+        "ratio": 1.59
+      },
       "next_earnings": "2027-01-22",
       "d_left": 28,
-      "rev_qoq_pct": 9.8
+      "rev_qoq_pct": 9.8,
+      "rev_yoy_pct": 4.0
     },
     "SCHD(미배당)": {
       "name": "SCHD(미배당)",
@@ -807,7 +1525,19 @@
       "range20_pct": 7.2,
       "rsi": 43.0,
       "ma20": 34.56,
-      "trend": "상승"
+      "ma60": 34.44,
+      "trend": "상승",
+      "from_high_pct": -3.1,
+      "pos52": 88,
+      "ret20_pct": -0.5,
+      "exp_pct": 1.04,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "⚠️",
+        "kind": "VOL",
+        "ratio": 0.9
+      }
     },
     "SPY(S&P500)": {
       "name": "SPY(S&P500)",
@@ -819,7 +1549,19 @@
       "range20_pct": 7.9,
       "rsi": 56.6,
       "ma20": 720.7,
-      "trend": "하락/횡보"
+      "ma60": 742.34,
+      "trend": "하락/횡보",
+      "from_high_pct": -4.7,
+      "pos52": 76,
+      "ret20_pct": 3.6,
+      "exp_pct": 1.48,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "✅",
+        "kind": "VOL",
+        "ratio": 1.83
+      }
     },
     "VOO(S&P500)": {
       "name": "VOO(S&P500)",
@@ -831,7 +1573,19 @@
       "range20_pct": 7.9,
       "rsi": 56.6,
       "ma20": 662.59,
-      "trend": "하락/횡보"
+      "ma60": 682.53,
+      "trend": "하락/횡보",
+      "from_high_pct": -4.7,
+      "pos52": 76,
+      "ret20_pct": 3.6,
+      "exp_pct": 1.46,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "✅",
+        "kind": "VOL",
+        "ratio": 1.78
+      }
     },
     "SOXX(미반도체)": {
       "name": "SOXX(미반도체)",
@@ -843,7 +1597,19 @@
       "range20_pct": 15.9,
       "rsi": 53.6,
       "ma20": 138.32,
-      "trend": "하락/횡보"
+      "ma60": 153.3,
+      "trend": "하락/횡보",
+      "from_high_pct": -34.9,
+      "pos52": 35,
+      "ret20_pct": 10.9,
+      "exp_pct": 4.62,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "⚠️",
+        "kind": "VOL",
+        "ratio": 0.83
+      }
     },
     "ITA(미방산)": {
       "name": "ITA(미방산)",
@@ -855,26 +1621,38 @@
       "range20_pct": 8.2,
       "rsi": 59.1,
       "ma20": 72.76,
-      "trend": "상승"
+      "ma60": 70.47,
+      "trend": "상승",
+      "from_high_pct": -9.9,
+      "pos52": 54,
+      "ret20_pct": 10.4,
+      "exp_pct": 1.65,
+      "as_of": "2026-12-24",
+      "live": false,
+      "flow": {
+        "sym": "✅",
+        "kind": "VOL",
+        "ratio": 1.41
+      }
     }
   },
   "brief": {
-    "headline": "미중 무역휴전 연장 속 산타랠리 기대감…반도체 수혜 테마 조명",
-    "us_summary": "뉴욕증시는 미·중 무역휴전 6개월 연장 소식과 산타랠리 기대감에 힘입어 다우(+0.86%), S&P500(+0.71%), 나스닥(+0.63%) 등 3대 지수가 일제히 상승 마감했습니다. 트럼프 대중 반도체 수출 통제 법안 서명 유보 소식에 대형 기술주가 호조를 보였으나 반도체 ETF(SOXX -0.96%)는 차익실현 매물로 소폭 하락했습니다. VIX 지수는 14.82로 5.48% 하락하며 안정적인 흐름을 유지하고 있습니다.",
-    "kr_summary": "코스피는 미·중 무역휴전 연장 호재와 미래대응기금 기대감에 0.97% 상승한 5223.44로 마감하며 20일 이동평균선(5182.11)을 상회했습니다. 반면 코스닥은 0.50% 하락한 740.53에 그치며 차별화 장세가 나타났습니다. 대중 수출통제 유보 소식에 삼성전자(+1.06%)는 반등에 성공했으나 SK하이닉스(-0.42%)는 약보합권을 기록했습니다.",
-    "sentiment": "시장 심리는 무역 불안 해소와 성탄절 연휴를 앞둔 훈풍으로 중립 이상(긍정 우위) 톤을 유지하고 있습니다. 다만 미 10년물 국채금리가 5.03% 선에 머물러 고금리 경계감은 상존합니다.",
-    "market_gate": "한국과 미국 시장 모두 지수가 20일 이동평균선 위에 위치하고 VIX가 14.82(20 미만)로 안정적이지만 추세 동력은 다소 약한 ⚠️(주의/관망) 상태입니다. 개별 종목의 상단이 구조적으로 제한될 수 있으므로 추격 매수보다는 신중한 접근이 필요합니다.",
+    "headline": "미·중 무역휴전 연장 소식 속에 한미 증시 소폭 상승 마감",
+    "us_summary": "미국 증시는 미·중 무역휴전 6개월 연장 소식과 산타랠리 기대감으로 상승했습니다. S&P500 지수는 0.71 퍼센트 오른 7,430.93 포인트로 마감했으며 나스닥은 0.63 퍼센트 상승했습니다. 엔비디아는 0.72 퍼센트 올랐으나 반도체 ETF인 SOXX는 0.96 퍼센트 하락했습니다.",
+    "kr_summary": "코스피는 미·중 무역휴전 소식과 미래대응기금 호재로 0.44 퍼센트 상승한 5,246.43 포인트에 마감했습니다. 기관이 1 조 5,421 억 원을 순매수하며 증시를 끌어올렸으나 외국인은 3,987 억 원을 순매도했습니다. 코스닥은 기관 매도세로 0.45 퍼센트 내린 737.23 포인트를 기록했습니다.",
+    "sentiment": "미·중 무역휴전 연장과 산타랠리 기대감이 긍정적인 심리를 형성하고 있습니다. 다만 외국인 순매도세 지속과 높은 미 10년물 금리는 부담 요인입니다. (톤: 중립적 긍정)",
+    "market_gate": "한국과 미국 시장 모두 20일 이동평균선 위에 위치하지만 추세 강도가 약해 시황 항목은 부분 충족 상태입니다. VIX 지수가 14.82로 20 미만을 유지하여 급작스러운 변동성 위험은 제한적입니다.",
     "key_issues": [
-      "미·중 무역휴전 6개월 연장 발표로 글로벌 투자심리 안도감 형성",
-      "트럼프 미국 대통령의 대중 반도체 수출통제 법안 서명 유보 파장",
-      "SK하이닉스의 13.4조 원 규모 AI·반도체 펀드 출자 및 삼성-SK-일 기술동맹 강화"
+      "도널드 트럼프 미국 대통령의 대중 반도체 수출통제 강화법안 서명 유보와 미·중 무역휴전 6개월 연장",
+      "SK하이닉스의 13 조 4,000 억 원 규모 AI·반도체 펀드 출자 발표 및 브로드컴의 삼성전기 유리기판 신뢰성 승인",
+      "미 10년물 국채금리 5.03 퍼센트 유지가 성장주 상단을 제한하는 가운데 국제유가 하락세 지속"
     ],
-    "volatility_outlook": "오늘 변동성은 '보통' 수준으로 예측됩니다. VIX 지수가 14.82로 안정권에 있고 원/달러 환율이 1333.4원(-0.22%)으로 안정세를 보이는 점은 긍정적이나, 미 10년물 금리가 5.03%로 높은 수준을 유지하고 금 선물 가격이 3646.7(+0.78%)로 상승해 자금 이탈 가능성이 혼재합니다.",
+    "volatility_outlook": "오늘 변동성은 보통 수준으로 예상됩니다. VIX 공포지수는 14.82 로 안정권이며 S&P500 의 예상 등락폭은 1.48 퍼센트 (상단 7,540.91, 하단 7,320.95), 코스피 예상 등락폭은 2.89 퍼센트 (상단 5,397.86, 하단 5,095.00) 입니다. 미 10년물 금리가 5.03 퍼센트로 높고 금 선물 가격이 상승하고 있어 금리 부담에 따른 구간 변동성이 관찰됩니다.",
     "scenarios": [
       {
         "name": "상승 시나리오",
-        "prob": "40%",
-        "desc": "미중 무역휴전 온기와 반도체 수출통제 완화 지속으로 외인 수급이 개선되며 연말 산타랠리가 전개되는 경우",
+        "prob": "45%",
+        "desc": "미·중 무역협상 진전과 기관 매수세 유입 시 상승 전환 가능성이 있습니다.",
         "actions": [
           {
             "label": "분할 진입 검토",
@@ -883,223 +1661,292 @@
           {
             "label": "관망 유지",
             "type": "neutral"
+          },
+          {
+            "label": "현금 비중 유지",
+            "type": "defense"
           }
         ]
       },
       {
         "name": "횡보 시나리오",
-        "prob": "45%",
-        "desc": "연말 휴장 및 연휴를 앞두고 관망세가 짙어지며 주요 지수가 20일선 부근에서 좁은 박스권 등락을 이어가는 경우",
+        "prob": "40%",
+        "desc": "성탄 연휴 앞둔 거래량 감소와 미 10년물 금리 고점 유지로 박스권 횡보가 예상됩니다.",
         "actions": [
           {
             "label": "관망 유지",
             "type": "neutral"
           },
           {
-            "label": "현금 비중 확대",
+            "label": "현금 비중 유지",
             "type": "defense"
+          },
+          {
+            "label": "단기 대응",
+            "type": "offense"
           }
         ]
       },
       {
         "name": "하락 시나리오",
         "prob": "15%",
-        "desc": "미 10년물 금리 5.03% 돌파 압박 및 기관/외인 연말 차익실현 매물 출회로 지수가 후퇴하는 경우",
+        "desc": "외국인 매도세 확대 및 기술주 조정 시 지지선 테스트 가능성이 있습니다.",
         "actions": [
+          {
+            "label": "현금 비중 확대",
+            "type": "defense"
+          },
           {
             "label": "신규 매수 중단",
             "type": "defense"
           },
           {
-            "label": "레버리지 축소",
-            "type": "defense"
+            "label": "관망 유지",
+            "type": "neutral"
           }
         ]
       }
     ],
-    "stock_scores": [],
+    "stock_scores": [
+      {
+        "name": "아주IB투자",
+        "scores": {
+          "차": "⚠️",
+          "수": "✅",
+          "재": "✅",
+          "시": "⚠️",
+          "실": "❓"
+        },
+        "grade": "관망",
+        "comment": "RSI 80.2 로 상승 모멘텀이 강하며 외국인과 기관이 동반 순매수했습니다. 20일 수익률이 97.3 퍼센트에 달해 과열 구간에 진입했습니다.",
+        "caution": "단기 급등에 따른 차익실현 물량 출회 가능성에 유의가 필요합니다."
+      },
+      {
+        "name": "LG씨엔에스",
+        "scores": {
+          "차": "✅",
+          "수": "✅",
+          "재": "✅",
+          "시": "⚠️",
+          "실": "❓"
+        },
+        "grade": "관심 지속",
+        "comment": "20일선 상회 추세를 유지 중이며 외국인 5일 연속 순매수 888 억 원과 기관 순매수 544 억 원이 유입되었습니다. 20일 수익률 58.6 퍼센트로 견조한 상승세를 보입니다.",
+        "caution": "RSI 77.9 로 단기 매수 과열 신호가 감지됩니다."
+      },
+      {
+        "name": "삼성에스디에스",
+        "scores": {
+          "차": "✅",
+          "수": "✅",
+          "재": "✅",
+          "시": "⚠️",
+          "실": "❓"
+        },
+        "grade": "관심 지속",
+        "comment": "52주 위치 74 퍼센트로 상방 추세를 형성하고 있으며 기관이 5일간 549 억 원을 순매수했습니다. IT 서비스 기대감으로 상승 동력이 유지되고 있습니다.",
+        "caution": "외국인 수급이 단기 순매도로 돌아선 점을 점검해야 합니다."
+      },
+      {
+        "name": "현대차",
+        "scores": {
+          "차": "⚠️",
+          "수": "✅",
+          "재": "✅",
+          "시": "⚠️",
+          "실": "✅"
+        },
+        "grade": "관심 지속",
+        "comment": "기관 5일 연속 순매수 1,719 억 원과 거래량 비율 1.95 배 상승이 관찰됩니다. RSI 83.0 으로 단기 수급 몰림 현상이 뚜렷합니다.",
+        "caution": "RSI 과열과 함께 52주 고점 대비 -55.8 퍼센트 위치의 저항선을 점검해야 합니다."
+      }
+    ],
     "watchlist": [
-      "반도체 유리기판 및 HBM 후공정 장비 섹터 (브로드컴 신뢰성 인정 이슈 영향)",
-      "AI 전력 인프라 및 데이터센터 전력기기 관련주 (AI 펀드 13.4조 출자 수혜 기대)",
-      "수소 연료전지 및 신재생 에너지 섹터 (지분 추가 취득 공시 등 기업 행보)"
+      "반도체 유리기판 밸류체인: 브로드컴의 신뢰성 승인에 따른 차세대 기판 수혜 기대",
+      "정부 미래대응기금 관련 수혜주: 정책 기금 조성 발표에 따른 데이터 및 IT 서비스 섹터 모멘텀",
+      "미 방산 및 고배당 섹터: 지정학적 불확실성과 금리 고점 형성 구간의 방어적 대안"
     ],
     "theme_plays": [
       {
-        "trigger": "삼성전기 유리기판 브로드컴 신뢰성 확보 및 SK하이닉스 13.4조 원 AI 펀드 출자",
-        "chain": "AI 반도체 수요 → 유리기판/후공정 장비 → 검사 장비 → 전력 인프라",
+        "trigger": "브로드컴의 삼성전기 반도체 유리기판 첫 신뢰성 승인 및 차세대 기판 도입 본격화",
+        "chain": "글로벌 집적회로 기업 -> 유리기판 제조 및 처리 -> 레이저 가공/에칭 장비 -> 전용 소재",
         "picks": [
           {
             "rank": 1,
-            "name": "한미반도체",
-            "role": "HBM 후공정 필수 장비(TC 본더) 생산",
+            "name": "필옵틱스",
+            "ticker": "",
+            "role": "유리기판 레이저 가공 장비",
             "scores": {
-              "차": "✅",
+              "차": "❌",
               "수": "⚠️",
               "재": "✅",
               "시": "⚠️",
               "실": "✅"
             },
-            "reason": "AI 생태계 투자 확대 시 HBM 패키징 장비 수요가 직접적으로 증가하는 구성을 갖춤. 메모리 대장주 대비 후공정 장비 전문성이 높아 수혜 강도가 높음. 확인 트리거: 외국인 2거래일 연속 순매수 전환 및 거래대금 전일 대비 1.5배 증가",
-            "caution": "단기 급등 시 기술적 차익실현 물량 출회 가능성"
+            "reason": "유리기판 가공용 레이저 커팅 및 타공 장비 기술을 보유하여 밸류체인 내 핵심 장비 공급사로 꼽힙니다. 글로벌 반도체 제조사의 유리기판 도입 확대 시 직접적인 장비 수혜가 기대됩니다. 확인 트리거: 외국인 순매수 3일 연속 전환 및 거래대금 500억 원 돌파",
+            "caution": "차세대 기술 채택 속도가 지연될 경우 장비 수주 시점이 이월될 리스크가 있습니다.",
+            "meta": {
+              "symbol": "161580.KQ",
+              "last": 25000.0,
+              "chg_pct": 0.0,
+              "as_of": "2026-12-24",
+              "from_high_pct": -60.3,
+              "flow": {
+                "sym": "⚠️",
+                "kind": "KR",
+                "as_of": "2026-12-24",
+                "foreign5": -4,
+                "inst5": 5,
+                "foreign_streak": 1,
+                "inst_streak": -1
+              }
+            }
           },
           {
             "rank": 2,
-            "name": "이수페타시스",
-            "role": "AI 서버용 초고다층 인쇄회로기판(MLB) 공급",
+            "name": "켐트로닉스",
+            "ticker": "",
+            "role": "유리기판 식각 및 가공 공정",
             "scores": {
               "차": "⚠️",
-              "수": "⚠️",
+              "수": "✅",
               "재": "✅",
               "시": "⚠️",
               "실": "✅"
             },
-            "reason": "AI 데이터센터 확장 촉매 발생 시 고성능 기판 채택 비율이 급증함. 완제품 제조사 대비 기판 부품단에서의 실적 반영 속도가 빠른 편. 확인 트리거: 20일 이동평균선 돌파 거래량 동반 확인",
-            "caution": "원자재 가격 변동에 따른 마진율 압박"
+            "reason": "유리기판 TGV 및 식각 공정 핵심 기술을 개발 중으로 후공정 공정 단계에서 독자적 영역을 구축하고 있습니다. 확인 트리거: 기관 5일 순매수 50억 원 이상 유입",
+            "caution": "초기 양산 수율 확보 여부에 따라 단기 실적 변동성이 발생할 수 있습니다.",
+            "meta": {
+              "symbol": "089010.KQ",
+              "last": 19610.0,
+              "chg_pct": 1.29,
+              "as_of": "2026-12-24",
+              "from_high_pct": -57.1,
+              "flow": {
+                "sym": "✅",
+                "kind": "KR",
+                "as_of": "2026-12-24",
+                "foreign5": 1,
+                "inst5": 0,
+                "foreign_streak": 2,
+                "inst_streak": 0
+              }
+            }
           },
           {
             "rank": 3,
-            "name": "LS ELECTRIC",
-            "role": "데이터센터 전력기기 및 변압기 공급",
+            "name": "와이씨켐",
+            "ticker": "",
+            "role": "유리기판 전용 소재 및 코팅제",
             "scores": {
-              "차": "✅",
-              "수": "⚠️",
+              "차": "⚠️",
+              "수": "❌",
+              "재": "✅",
+              "시": "⚠️",
+              "실": "❓"
+            },
+            "reason": "유리기판용 박리액 및 특수 화학 소재 개발을 전개하여 소재 국산화 수요 수혜 가능성이 높습니다. 확인 트리거: 전고점 대비 거래량 2배 이상 증가하며 20일선 돌파",
+            "caution": "소형주 특성상 일일 거래대금 부족에 따른 변동성 위험이 있습니다.",
+            "meta": {
+              "symbol": "112290.KQ",
+              "last": 8540.0,
+              "chg_pct": 0.59,
+              "as_of": "2026-12-24",
+              "from_high_pct": -48.4,
+              "flow": {
+                "sym": "❌",
+                "kind": "KR",
+                "as_of": "2026-12-24",
+                "foreign5": -1,
+                "inst5": 0,
+                "foreign_streak": 1,
+                "inst_streak": -1
+              }
+            }
+          },
+          {
+            "rank": 4,
+            "name": "이수페타시스",
+            "ticker": "",
+            "role": "초고다층 기판(MLB) 및 차세대 기판 기술",
+            "scores": {
+              "차": "❌",
+              "수": "❌",
               "재": "✅",
               "시": "⚠️",
               "실": "✅"
             },
-            "reason": "AI 반도체 투자 확대로 인한 데이터센터 전력 소비 급증의 전방 수혜주. 반도체 기술 이슈와 별개로 구조적 전력망 확충 수혜를 입음. 확인 트리거: 기관 3거래일 연속 순매수 유지",
-            "caution": "미국 금리 고점 유지 시 설비투자 지연 우려"
+            "reason": "AI 가속기용 초고다층 PCB 분야의 경쟁력을 기반으로 차세대 기판 시장 진입이 추진되고 있습니다. 확인 트리거: 외국인·기관 동반 순매수 2일 연속 달성",
+            "caution": "원자재 가격 상승 시 영업이익률 압박을 받을 가능성이 있습니다.",
+            "meta": {
+              "symbol": "007660.KS",
+              "last": 73800.0,
+              "chg_pct": -0.4,
+              "as_of": "2026-12-24",
+              "from_high_pct": -54.3,
+              "flow": {
+                "sym": "❌",
+                "kind": "KR",
+                "as_of": "2026-12-24",
+                "foreign5": -35,
+                "inst5": -114,
+                "foreign_streak": 2,
+                "inst_streak": -3
+              }
+            }
           }
         ]
       }
     ],
     "triggers": [
       {
-        "cond": "VIX(공포지수) 15.0 이하 유지 (현재 14.82)",
+        "cond": "외국인 코스피 현물 순매수 2거래일 연속 (2026-12-24 3,987억 원 순매도 이후 전환 확인)",
+        "status": "❌",
+        "note": "외국인 12월 24일 3,987억 원 순매도 유지 중"
+      },
+      {
+        "cond": "VIX 지수 15 이하 유지를 통한 변동성 안정 국면 지속",
         "status": "✅",
-        "note": "VIX 14.82 기록하며 단기 변동성 안정을 나타냄"
+        "note": "현재 VIX 14.82 로 기준치 15 이하 충족"
       },
       {
-        "cond": "원/달러 환율 1,330원 하향 안착 (현재 1,333.4원)",
+        "cond": "원/달러 환율 1,330원 하향 이탈 및 안정화",
         "status": "⚠️",
-        "note": "전일 대비 0.22% 하락했으나 1,330원대 등락 지속 중"
+        "note": "현재 원/달러 1,333.38 원으로 1,330원 선 부근 등락"
       },
       {
-        "cond": "미 10년물 국채금리 4.90% 이하로 하향 안정 (현재 5.03%)",
+        "cond": "미 10년물 국채금리 5.00 퍼센트 하향 돌파",
         "status": "❌",
-        "note": "5.03% 수준 지속으로 기술주 중심 상단 압박 요인"
+        "note": "현재 미 10년물 금리 5.03 퍼센트"
       },
       {
-        "cond": "외국인 코스피 현물 2거래일 연속 순매수 전환",
-        "status": "⚠️",
-        "note": "무역휴전 연장 호재로 부분 매수세 유입됐으나 연속성 검증 필요"
-      },
-      {
-        "cond": "삼성전자 주가 20일선(183,095원) 상향 돌파 (현재 180,800원)",
+        "cond": "삼성전기 기관 순매수 유입과 함께 20일 이동평균선(948,350원) 회복",
         "status": "❌",
-        "note": "금일 1.06% 상승했으나 여전히 20일선 하회 중"
+        "note": "현재 주가 932,000원 / 20일선 948,350원 하회"
       }
     ],
     "risk_cards": [
       {
         "type": "warning",
-        "title": "연휴 앞둔 착시 및 거래량 감소 경고",
-        "body": "성탄 연휴를 앞둔 지수 소폭 반등은 거래량이 수반되지 않은 기술적 반등일 수 있습니다. 미 10년물 금리가 5.03%로 높은 상태에서 상단 추격 매수는 묶일 위험이 존재합니다."
+        "title": "단기 RSI 과열 종목 추격매매 주의",
+        "body": "현대차(RSI 83.0), 아주IB투자(RSI 80.2), LG씨엔에스(RSI 77.9) 등 일부 특징주의 RSI 가 과열권에 진입했습니다. 급등 구간에서 추격 매수 시 차익실현 장대음봉에 노출될 수 있습니다."
       },
       {
         "type": "contrarian",
-        "title": "호재 공시 후 수급 부재 시 반전 위험",
-        "body": "SK하이닉스의 13.4조 원 대규모 투자 공시에도 주가가 -0.42% 하락한 점처럼, 구조적 호재가 존재하더라도 수급 주체의 연속성이 부재하면 단기 하락이 나타날 수 있습니다."
+        "title": "실적 호조와 수급 이탈의 불일치 경고",
+        "body": "SK하이닉스는 전년 대비 높은 실적 성장세에도 불구하고 외국인이 5일간 3,956억 원을 순매도하며 주가가 소폭 하락했습니다. 강한 펀더멘털도 외국인 수급 이탈 시 단기 주가 하락을 막기 어렵다는 점을 보여줍니다."
       },
       {
         "type": "opportunity",
-        "title": "기술적 지지선 확인 후 눌림목 기회",
-        "body": "미중 무역 휴전 연장으로 거시적 불확실성이 일단락되었습니다. 코스피 20일선(5182p) 지지 여부를 확인하고 수급이 들어오는 개별 핵심 부품주 위주로 관심 축적이 유효합니다."
+        "title": "유리기판 모멘텀 관련 눌림목 관심",
+        "body": "브로드컴의 삼성전기 유리기판 신뢰성 승인 뉴스 발표 이후 관련 중소형 장비 및 소재 종목의 변동성이 확대되고 있습니다. 수급 확인 후 20일선 지지 구간에서 분할 접근 기회가 형성될 수 있습니다."
       }
     ],
-    "market_at": "2026-12-25 03:52 KST",
+    "market_at": "2026-12-25 04:41 KST",
     "model": "gemini-3.5-flash",
     "holdings_scores": [
       {
         "name": "삼성전자",
-        "scores": {
-          "차": "❌",
-          "수": "❌",
-          "재": "⚠️",
-          "시": "⚠️",
-          "실": "✅"
-        },
-        "grade": "비중조절 검토",
-        "comment": "현재 주가는 180,800원으로 20일 이동평균선(183,095원)을 하회하며 RSI 34.6으로 기술적 과매도 구간에 위치해 있습니다. 미 대중 반도체 통제 유보 호재에도 불구하고 수급 측면에서 기관과 외국인의 강한 동반 순매수 전환은 확인되지 않아 수급 축은 약세 상태입니다. 다만 직전 분기 대비 매출이 13.9% 증가하는 등 실적 펀더멘털은 견조하게 유지되고 있습니다. 오늘의 포인트: 20일 이평선(183,095원) 회복 여부와 외국인 순매수 전환 확인.",
-        "caution": "반도체 규제 관련 불확실성 지속 및 기술적 이평선 저항선 형성 리스크가 존재합니다."
-      },
-      {
-        "name": "SK하이닉스",
-        "scores": {
-          "차": "❌",
-          "수": "❌",
-          "재": "✅",
-          "시": "⚠️",
-          "실": "✅"
-        },
-        "grade": "비중조절 검토",
-        "comment": "주가는 1,177,000원으로 20일선(1,213,200원) 아래에서 횡보 중이며 RSI 35.3으로 하방 압력을 받고 있습니다. 반면 AI 및 반도체 펀드에 13.4조 원 출자를 발표하며 생태계 확장을 위한 강력한 재료 모멘텀을 확보했습니다(재 축 ✅ 상향). 직전 분기 대비 매출 증감률도 31.9%에 달해 실적 모멘텀은 보유 종목 중 최고 수준을 기록하고 있습니다. 오늘의 포인트: 13.4조 원 투자 발표 이후 수급 전환 및 120만 원선 지지 확인.",
-        "caution": "고변동성(연변동성 72.8%) 속 단기 수급 이탈 지속 시 주가 하단 테스트 가능성이 있습니다."
-      },
-      {
-        "name": "현대차",
-        "scores": {
-          "차": "⚠️",
-          "수": "❓",
-          "재": "⚠️",
-          "시": "⚠️",
-          "실": "⚠️"
-        },
-        "grade": "관심·단기",
-        "comment": "현재 주가 316,500원으로 20일 이동평균선(278,150원)을 상회하고 있으나 RSI 71.1로 기술적 과열 신호가 감지됩니다. 직전 분기 대비 매출이 -8.3% 하락하여 실적 모멘텀은 정체된 양상을 보이고 있습니다. 최근 상승에 따른 이격 부담이 존재하며 수급 데이터의 추가 확인이 필요합니다. 오늘의 포인트: RSI 과열 식힘 과정에서 30만 원선 안착 여부 확인.",
-        "caution": "RSI 70 이상 과열 구간 진입으로 인한 단기 차익실현 매물 출회 가능성이 있습니다."
-      },
-      {
-        "name": "현대모비스",
-        "scores": {
-          "차": "✅",
-          "수": "❓",
-          "재": "⚠️",
-          "시": "⚠️",
-          "실": "⚠️"
-        },
-        "grade": "관심·단기",
-        "comment": "주가 444,500원으로 20일선(376,425원) 대비 큰 폭으로 상회하며 강한 상승 추세를 유지 중입니다. 직전 분기 대비 매출은 -3.7%로 소폭 감소했으나 20일 이격률 36.7%가 보여주듯 차트 탄력성은 우수합니다. RSI 78.3으로 단기 과열 양상이 심화되어 정량적 과열 식힘이 필요한 시점입니다. 오늘의 포인트: RSI 과열 완화 및 42만 원선 지지력 테스트.",
-        "caution": "RSI 78 돌파로 인한 강한 조정 가능성에 유의가 필요합니다."
-      },
-      {
-        "name": "LG이노텍",
-        "scores": {
-          "차": "⚠️",
-          "수": "❓",
-          "재": "⚠️",
-          "시": "⚠️",
-          "실": "✅"
-        },
-        "grade": "관심·단기",
-        "comment": "주가는 343,500원으로 20일 이동평균선(315,725원) 위에서 안정적인 흐름을 유지하고 있으며 RSI 53.7로 중립적 위치입니다. 직전 분기 대비 매출 증감률이 15.2%로 성장세를 기록해 실적 축이 든든하게 받치고 있습니다. 기술적 과열 없이 차트가 정돈되어 있어 시장 안정 시 반등 탄력이 기대됩니다. 오늘의 포인트: 35만 원 돌파 시 거래량 증가 여부 확인.",
-        "caution": "전방 IT 기기 수요 변동에 따른 실적 변동성 리스크가 존재합니다."
-      },
-      {
-        "name": "애플",
-        "scores": {
-          "차": "⚠️",
-          "수": "❓",
-          "재": "✅",
-          "시": "⚠️",
-          "실": "✅"
-        },
-        "grade": "관심·단기",
-        "comment": "주가는 345.67달러로 20일선(343.42달러) 부근에서 횡보 중이며 RSI 49.8로 밸런스가 잡혀 있습니다. 직전 분기 대비 매출은 4.6% 증가하며 둔화 우려를 딛고 안정적 성장세를 입증했습니다. 온디바이스 AI 및 생태계 확장 재료가 지속적으로 유효해 재료와 실적 펀더멘털이 양호합니다. 오늘의 포인트: 350달러 안착 여부 및 거래량 회복 관찰.",
-        "caution": "글로벌 스마트폰 시장 경쟁 심화에 따른 성장률 둔화 가능성이 있습니다."
-      },
-      {
-        "name": "엔비디아",
         "scores": {
           "차": "⚠️",
           "수": "⚠️",
@@ -1108,151 +1955,229 @@
           "실": "✅"
         },
         "grade": "관심·단기",
-        "comment": "주가 141.83달러로 20일선(137.54달러) 위에 위치하며 0.72% 소폭 상승했습니다. 직전 분기 대비 매출 성장률 20.4%로 실적 성장성이 매우 뛰어나지만 연변동성 70.0%로 주가 변동 폭이 큽니다. 싱가포르 밀수 의혹 기소 등 지정학적·규제 리스크가 노출되며 재료 측면의 노이즈가 존재합니다. 오늘의 포인트: 145달러 저항선 돌파 및 외국계 기관 수급 동향 확인.",
-        "caution": "밀수 의혹 관련 조사 및 대중 수출 규제 불확실성에 따른 변동성 확대 리스크가 있습니다."
+        "comment": "차트 항목은 20일 이동평균선 수준에 위치하며 RSI 45.7로 하락 후 횡보 양상입니다. 수급 항목에서 기관은 5일간 13,545억원 순매수하며 4일 연속 매수세를 유지했으나 외국인은 5일간 7,649억원 순매도했습니다. 실적 항목은 전년 동기 대비 매출 증가율이 126.9%로 견조한 펀더멘털을 보여줍니다. 오늘의 포인트는 외국인 순매수 전환 여부와 18만 3천원 지지 확인입니다.",
+        "caution": "52주 최고가 대비 하락률이 48.3%로 여전히 매물 부담이 존재합니다."
+      },
+      {
+        "name": "SK하이닉스",
+        "scores": {
+          "차": "❌",
+          "수": "⚠️",
+          "재": "✅",
+          "시": "⚠️",
+          "실": "✅"
+        },
+        "grade": "관심·단기",
+        "comment": "차트 항목은 20일 이동평균선 122만원을 밑돌며 RSI 41.6으로 약세를 보이고 있습니다. 수급 항목은 기관이 5일간 10,410억원 순매수한 반면 외국인은 5일간 3,956억원 순매도를 기록했습니다. 재료 항목은 13.4조원 규모의 AI 반도체 펀드 출자 소식이 긍정적이며 전년 동기 대비 매출 증가율도 327.9%로 우수합니다. 오늘의 포인트는 120만원선 회복 및 외국인 순매도 중단입니다.",
+        "caution": "52주 최고점 대비 하락률이 59.0%로 이평선 저항 극복이 필요합니다."
+      },
+      {
+        "name": "현대차",
+        "scores": {
+          "차": "⚠️",
+          "수": "✅",
+          "재": "⚠️",
+          "시": "⚠️",
+          "실": "⚠️"
+        },
+        "grade": "관심·단기",
+        "comment": "차트 항목은 RSI 83.0으로 단기 과열 구간에 진입했습니다. 수급 항목은 기관이 5일간 1,719억원 순매수하며 5일 연속 매수를 기록했고 외국인도 5일간 505억원 순매수하여 양호합니다. 실적 항목은 전년 동기 대비 매출 증가율이 -3.4%로 정체되어 있습니다. 오늘의 포인트는 RSI 단기 과열 해소와 32만원선 안착입니다.",
+        "caution": "RSI가 80을 초과해 단기 조정 가능성이 높습니다."
+      },
+      {
+        "name": "현대모비스",
+        "scores": {
+          "차": "⚠️",
+          "수": "⚠️",
+          "재": "⚠️",
+          "시": "⚠️",
+          "실": "⚠️"
+        },
+        "grade": "관심·단기",
+        "comment": "차트 항목은 상승 추세이나 RSI 86.4로 매수 과열 신호를 나타냅니다. 수급 항목은 기관이 12일 연속 순매수하며 5일간 3,162억원을 담았으나 외국인은 5일간 1,176억원 순매도했습니다. 실적 항목은 전년 동기 대비 매출 증가율 4.6%로 완만한 성장세입니다. 오늘의 포인트는 기관의 매수세 지속과 RSI 하향 안정화입니다.",
+        "caution": "RSI 86 이상으로 단기 추격 매수는 위험할 수 있습니다."
+      },
+      {
+        "name": "LG이노텍",
+        "scores": {
+          "차": "⚠️",
+          "수": "⚠️",
+          "재": "⚠️",
+          "시": "⚠️",
+          "실": "✅"
+        },
+        "grade": "관심·단기",
+        "comment": "차트 항목은 20일 이동평균선 상향 돌파 후 RSI 73.1로 반등 중입니다. 수급 항목은 기관이 6일 연속 순매수하며 5일간 322억원을 사들였으나 외국인은 5일간 209억원 순매도했습니다. 실적 항목은 전년 동기 대비 매출 증가율 18.6%로 개선세가 확인됩니다. 오늘의 포인트는 기관의 연속 매수 유지와 37만원 안정적 안착입니다.",
+        "caution": "52주 최고가 대비 하락률이 75.8%에 달해 상단 저항선이 두텁습니다."
+      },
+      {
+        "name": "애플",
+        "scores": {
+          "차": "⚠️",
+          "수": "❌",
+          "재": "✅",
+          "시": "⚠️",
+          "실": "✅"
+        },
+        "grade": "비중조절 검토",
+        "comment": "차트 항목은 20일 이동평균선 근처에서 RSI 49.8로 횡보하고 있습니다. 수급 항목은 거래량 비율이 0.77에 머물며 상승일 거래량이 부진한 모습입니다. 실적 항목은 전년 동기 대비 매출 증가율 11.7%로 안정적인 성장 기준을 유지하고 있습니다. 오늘의 포인트는 거래량 비율 1.0 회복과 345달러 지지 여부입니다.",
+        "caution": "거래대금 유입이 둔화되어 단기 모멘텀이 약화될 수 있습니다."
+      },
+      {
+        "name": "엔비디아",
+        "scores": {
+          "차": "⚠️",
+          "수": "✅",
+          "재": "⚠️",
+          "시": "⚠️",
+          "실": "✅"
+        },
+        "grade": "관심·단기",
+        "comment": "차트 항목은 20일 이동평균선 위를 회복했으나 60일선 아래에 위치합니다. 수급 항목은 상승일 거래량 비율 1.22로 매수 거래량이 우위에 있습니다. 실적 항목은 전년 동기 대비 매출 증가율이 103.2%로 고성장을 지속 중입니다. 오늘의 포인트는 거래량 유입 유지와 145달러선 돌파 시도입니다.",
+        "caution": "60일 이동평균선인 177.7달러까지의 갭과 저항을 확인해야 합니다."
       },
       {
         "name": "알파벳",
         "scores": {
           "차": "⚠️",
-          "수": "❓",
+          "수": "⚠️",
           "재": "✅",
           "시": "⚠️",
           "실": "✅"
         },
         "grade": "관심·단기",
-        "comment": "주가는 292.91달러로 20일선(282.66달러)을 웃돌며 RSI 56.5로 안정적 연착륙을 진행 중입니다. 직전 분기 대비 매출 증감률 6.5%와 AI 클라우드 부문 재료 모멘텀이 기업 가치를 견인하고 있습니다. 기술적 지지선이 정돈되어 있어 매크로 안정 시 안정적 우상향 시나리오가 유효합니다. 오늘의 포인트: 300달러 라인 상향 돌파 시 거래대금 증가 확인.",
-        "caution": "반독점 소송 이슈 등 사법 리스크가 상단을 제한할 가능성이 있습니다."
+        "comment": "차트 항목은 20일 이동평균선 282.6달러를 상회하며 RSI 56.5로 양호합니다. 수급 항목은 거래량 비율 1.18로 소폭 우위를 보이고 있습니다. 실적 항목은 전년 동기 대비 매출 증가율 24.7%로 우수한 성과를 기록했습니다. 오늘의 포인트는 거래량 지속성과 300달러선 회복 여부입니다.",
+        "caution": "52주 고점 대비 27.1% 하락한 위치로 상방 매물대 소화가 필요합니다."
       },
       {
         "name": "아마존",
         "scores": {
           "차": "✅",
-          "수": "❓",
+          "수": "✅",
           "재": "✅",
           "시": "⚠️",
           "실": "⚠️"
         },
         "grade": "관심·단기",
-        "comment": "주가 274.21달러로 20일선(259.69달러) 대비 양호한 우상향 차트를 구축하고 있습니다. 클라우드(AWS) 및 AI 투자 재료는 우수하나 직전 분기 대비 매출 증감률이 0.7%로 실적 성장 속도가 일시 정체되었습니다. RSI 72.0으로 기술적 매수 과열권에 진입했으므로 단기 숨고르기가 예상됩니다. 오늘의 포인트: RSI 과열 해소 및 265달러 지지 여부.",
-        "caution": "RSI 72 진입에 따른 단기 기술적 매물 출회 가능성을 점검해야 합니다."
+        "comment": "차트 항목은 20일 및 60일 이동평균선을 모두 상회하며 상승 추세를 유지 중입니다. 수급 항목은 거래량 비율 1.86으로 강력한 거래량이 받쳐주고 있습니다. 실적 항목은 전년 동기 대비 매출 증가율 12.1%이나 직전 분기 대비 0.7%에 그쳤습니다. 오늘의 포인트는 RSI 72.0에 따른 단기 숨고르기 여부입니다.",
+        "caution": "RSI가 70을 넘어 단기 매물 출회 가능성을 염두에 두어야 합니다."
       },
       {
         "name": "TSMC",
         "scores": {
           "차": "⚠️",
-          "수": "❓",
+          "수": "⚠️",
           "재": "✅",
           "시": "⚠️",
           "실": "✅"
         },
         "grade": "관심·단기",
-        "comment": "주가는 348.11달러로 20일선(347.82달러) 수준에서 횡보 중이며 RSI 46.2로 과열이 완벽히 해소된 상태입니다. AI 파운드리 독점적 지위에 힘입어 직전 분기 대비 매출 증감률이 17.6%로 매우 강합니다. d_left 20일로 다가오는 실적 발표 기대감이 주가를 받쳐줄 수 있습니다. 오늘의 포인트: 350달러 회복과 기관 수급 이탈 여부 점검.",
-        "caution": "지정학적 리스크 및 미 파운드리 공장 수율 이슈가 리스크 요인입니다."
+        "comment": "차트 항목은 20일 이동평균선 부근에서 RSI 46.2로 횡보 중입니다. 수급 항목은 거래량 비율 1.00으로 매수와 매도세가 팽팽합니다. 실적 항목은 전년 동기 대비 매출 증가율이 50.9%로 굳건한 성장성을 과시하고 있습니다. 오늘의 포인트는 350달러 안착 및 매수 거래량 증가 전환입니다.",
+        "caution": "실적 발표가 20일 앞으로 다가와 경계 매물이 출회될 수 있습니다."
       },
       {
         "name": "마이크로소프트",
         "scores": {
           "차": "⚠️",
-          "수": "❓",
+          "수": "⚠️",
           "재": "✅",
           "시": "⚠️",
           "실": "⚠️"
         },
         "grade": "관심·단기",
-        "comment": "주가는 466.63달러로 20일선(456.63달러) 상단에 위치하며 RSI 56.6으로 완만한 모멘텀을 형성하고 있습니다. AI 생성형 서비스 재료는 견고하나 직전 분기 대비 매출 성장률이 2.5%로 다소 완만합니다. 고단가 AI 투자가 실적으로 이어지는 가시성을 점검해야 할 타이밍입니다. 오늘의 포인트: 470달러 저항대 돌파 여부 확인.",
-        "caution": "AI CapEx 증가 대비 수익화 속도 지연 우려 리스크가 존재합니다."
+        "comment": "차트 항목은 20일 이동평균선을 상회하나 60일선 아래에 머물러 있습니다. 수급 항목은 거래량 비율 1.08로 매수 거래가 소폭 우위에 있습니다. 실적 항목은 전년 동기 대비 매출 증가율 18.8%로 긍정적이나 직전 분기 대비 성장률은 2.5% 수준입니다. 오늘의 포인트는 470달러선 회복과 거래량 확대입니다.",
+        "caution": "60일 이동평균선인 500달러선까지의 하락 저항을 유의해야 합니다."
       },
       {
         "name": "테슬라",
         "scores": {
           "차": "✅",
-          "수": "❓",
+          "수": "✅",
           "재": "⚠️",
           "시": "⚠️",
           "실": "⚠️"
         },
         "grade": "관심·단기",
-        "comment": "주가 393.52달러로 20일선(385.50달러)을 지지하며 차트 지표는 긍정적 형태를 유지하고 있습니다. 그러나 직전 분기 대비 매출 증감률이 -0.7%로 역성장하여 실적 축의 지원이 부진합니다. RSI 42.8로 매수세가 강하지 않으며 마진 압박 재료가 지속 영향을 미치고 있습니다. 오늘의 포인트: 400달러 저항선 돌파 및 매출 회복 신호 확인.",
-        "caution": "EV 인도량 정체 및 가격 할인에 따른 수익성 악화 위험이 있습니다."
+        "comment": "차트 항목은 이동평균선을 상회하며 정배열 유지를 시도 중입니다. 수급 항목은 거래량 비율 1.36으로 강한 유입세가 확인됩니다. 실적 항목은 전년 동기 대비 매출 증가율 -0.2%로 실적 정체 가능성을 반영하고 있습니다. 오늘의 포인트는 거래량 비율 1.3 이상 유지와 400달러 돌파입니다.",
+        "caution": "매출 성장 둔화에 따른 실적 발표 전 변동성 확대가 예상됩니다."
       },
       {
         "name": "스페이스X",
         "scores": {
           "차": "⚠️",
-          "수": "❓",
+          "수": "✅",
           "재": "✅",
           "시": "⚠️",
           "실": "✅"
         },
         "grade": "관심·단기",
-        "comment": "주가는 155.15달러로 20일선(143.35달러) 상회하며 직전 분기 대비 매출이 86.5% 폭증하여 독보적인 실적 모멘텀을 보여줍니다. 우주 항공 및 스타링크 독점 재료가 지속 부각되는 반면, RSI 77.5로 차트상 단기 과열 구간에 진입했습니다. 급등에 따른 일시적 단기 차익 매물 소화 과정이 필요한 시점입니다. 오늘의 포인트: RSI 과열 완화 및 150달러 지지 여부.",
-        "caution": "RSI 77.5 단기 과열 심화에 따른 눌림목 변동성 리스크가 높습니다."
+        "comment": "차트 항목은 20일 이동평균선을 위로 돌파했으나 RSI 77.5로 과열 상태입니다. 수급 항목은 거래량 비율 2.57로 매우 강력한 매수 거래가 확인됩니다. 실적 항목은 전년 동기 대비 매출 증가율이 161.4%로 매우 독보적입니다. 오늘의 포인트는 RSI 단기 과열 식히기와 150달러 지지 확인입니다.",
+        "caution": "단기 급등으로 인한 RSI 77 초과 구간으로 과열 진입 위험이 있습니다."
       },
       {
         "name": "팔란티어",
         "scores": {
           "차": "✅",
-          "수": "❓",
+          "수": "✅",
           "재": "✅",
           "시": "⚠️",
           "실": "✅"
         },
         "grade": "관심·단기",
-        "comment": "주가 208.16달러로 20일선(187.02달러) 대비 크게 우상향하며 강한 추세를 보이고 있습니다. 직전 분기 대비 매출 증가율 19.5%와 방산·민간 AIP 플랫폼 확장 재료가 강력하게 결합되어 있습니다. RSI 75.8로 매수 과열 상태이므로 신규 진입 시 눌림목 확인이 필수적입니다. 오늘의 포인트: 200달러 지지력 유지 및 RSI 과열 해소 확인.",
-        "caution": "밸류에이션 부담 지속과 RSI 과열로 인한 변동성 출회 리스크가 있습니다."
+        "comment": "차트 항목은 52주 신고가 근처에서 상향 추세를 이어가고 있습니다. 수급 항목은 거래량 비율 1.60으로 시장 관심도가 매우 높습니다. 실적 항목은 전년 동기 대비 매출 증가율 95.9%로 강력한 성장성을 유지하고 있습니다. 오늘의 포인트는 200달러선 지지 및 차익 실현 물량 소화입니다.",
+        "caution": "52주 위치 99% 수준에 도달하여 고점 차익 매물이 나올 수 있습니다."
       },
       {
         "name": "인텔",
         "scores": {
           "차": "❌",
-          "수": "❓",
+          "수": "✅",
           "재": "⚠️",
           "시": "⚠️",
           "실": "⚠️"
         },
-        "grade": "비중조절 검토",
-        "comment": "주가는 57.07달러로 20일선(57.15달러)을 이탈하며 기술적 하락 추세를 면치 못하고 있습니다. 직전 분기 대비 매출 성장률 2.4%로 실적 모멘텀이 약하며 연변동성 73.4%로 불확실성이 큽니다. 구조조정과 파운드리 자립 재료가 존재하나 시장 신뢰 회복에는 시간이 필요합니다. 오늘의 포인트: 20일선 회복 및 55달러 하단 지지 확인.",
-        "caution": "파운드리 경쟁력 회복 지연 및 수급 부진 리스크가 지속됩니다."
+        "grade": "관심·단기",
+        "comment": "차트 항목은 60일 이동평균선 아래에 위치하며 추세적 약세를 나타냅니다. 수급 항목은 거래량 비율 1.44로 매수량이 우세하여 저가 매수가 유입 중입니다. 실적 항목은 전년 동기 대비 매출 증가율 20.9%를 기록했습니다. 오늘의 포인트는 20일 이동평균선 안착과 60달러선 회복 여부입니다.",
+        "caution": "52주 고점 대비 59.5% 하락하여 중장기 저항대가 두껍습니다."
       },
       {
         "name": "넷플릭스",
         "scores": {
           "차": "⚠️",
-          "수": "❓",
+          "수": "✅",
           "재": "⚠️",
           "시": "⚠️",
           "실": "⚠️"
         },
         "grade": "관심·단기",
-        "comment": "주가는 65.59달러로 20일선(60.90달러) 상단에 위치하나 RSI 76.7로 심각한 단기 매수 과열을 나타내고 있습니다. 직전 분기 대비 매출 증감률은 2.5% 수준으로 실적 폭발력은 제한적입니다. 구독자 성장 재료 소진 가능성이 있어 가격 조정 가능성을 염두에 두어야 합니다. 오늘의 포인트: RSI 과열 식힘 과정 및 62달러 지지력 확인.",
-        "caution": "RSI 76 초과에 따른 기술적 매물 압박이 높습니다."
+        "comment": "차트 항목은 20일 이동평균선을 탈환했으나 RSI 76.7로 과열 신호가 발생했습니다. 수급 항목은 거래량 비율 2.55로 풍부한 매수세가 유입되었습니다. 실적 항목은 전년 동기 대비 매출 증가율 11.8%로 완만합니다. 오늘의 포인트는 RSI 과열 완화와 65달러선 지지 여부입니다.",
+        "caution": "RSI 75 이상 진입으로 단기 차익 매물 출회에 주의해야 합니다."
       },
       {
         "name": "엑슨모빌",
         "scores": {
           "차": "⚠️",
-          "수": "❓",
+          "수": "✅",
           "재": "✅",
           "시": "⚠️",
           "실": "⚠️"
         },
         "grade": "관심·단기",
-        "comment": "주가는 160.16달러로 20일선(157.77달러)을 소폭 상회하며 RSI 46.6으로 매물 소화 흐름을 보입니다. 지정학적 불안과 에너지 보안 재료는 우수하지만, 유가 하락 여파로 직전 분기 대비 매출이 -3.5% 감소했습니다. 지표 변동성이 낮아 방어주 성격의 흐름을 보이고 있습니다. 오늘의 포인트: 국제유가 반등 여부 및 160달러 안착 확인.",
-        "caution": "유가 추가 하락 시 실적 압박 및 주가 하방 리스크가 확대될 수 있습니다."
+        "comment": "차트 항목은 20일 이동평균선을 상회하나 RSI 46.6으로 횡보권입니다. 수급 항목은 거래량 비율 2.59로 매우 높은 매수 거래량을 기록 중입니다. 실적 항목은 전년 동기 대비 매출 증가율 32.6%로 양호하나 직전 분기 대비로는 소폭 하락했습니다. 오늘의 포인트는 160달러선 안착과 국제유가 동향 확인입니다.",
+        "caution": "유가 변동성 확대 시 주가 흔들림이 커질 수 있습니다."
       },
       {
         "name": "스타벅스",
         "scores": {
           "차": "✅",
-          "수": "❓",
+          "수": "⚠️",
           "재": "⚠️",
           "시": "⚠️",
           "실": "⚠️"
         },
         "grade": "관심·단기",
-        "comment": "주가 106.66달러로 20일선(106.25달러)을 회복하며 RSI 43.6으로 다소 안정적인 기틀을 마련했습니다. 다만 직전 분기 대비 매출이 -1.9%로 소폭 역성장하여 구조적 턴어라운드 입증이 과제로 남아있습니다. 신임 CEO 턴어라운드 재료 효과를 관찰해야 하는 시점입니다. 오늘의 포인트: 108달러 저항대 뚫고 거래량 늘어나는지 확인.",
-        "caution": "소비 심리 위축 및 매출 역성장 탈피 지연 리스크가 존재합니다."
+        "comment": "차트 항목은 20일 및 60일 이동평균선을 상회하며 상승 전환을 시도 중입니다. 수급 항목은 거래량 비율 1.12로 평이한 유입을 보입니다. 실적 항목은 전년 동기 대비 매출 증가율이 -4.5%로 실적 역성장 우려가 있습니다. 오늘의 포인트는 105달러선 지지와 거래량 추가 확대입니다.",
+        "caution": "매출 역성장이 지속되고 있어 실적 개선 확인이 선행되어야 합니다."
       }
     ],
     "watchlist_scores": [
@@ -1260,108 +2185,108 @@
         "name": "일라이릴리(LLY)",
         "scores": {
           "차": "⚠️",
-          "수": "❓",
+          "수": "❌",
           "재": "✅",
           "시": "⚠️",
           "실": "✅"
         },
         "grade": "관망",
-        "comment": "주가 1,349.81달러로 20일선(1,369.58달러)을 밑돌고 있으나 RSI 27.3으로 정량적 극심한 과매도 상태에 진입했습니다. 비만치료제(젭바운드) 시장 지배력 재료와 직전 분기 대비 매출 증감률 6.2% 등 실적 기반은 매우 강합니다. 과매도 해소에 따른 기술적 반등 시나리오를 점검할 차례입니다. 오늘의 포인트: RSI 30 반등 돌파 및 1,370달러 20일선 재진입 여부.",
-        "caution": "RSI 단기 과매도에 따른 반등 기대감과 함께 약가 인하 압박 리스크를 점검해야 합니다."
+        "comment": "차트 항목은 RSI 27.3으로 침체 국면에 진입한 모습입니다. 수급 항목은 거래량 비율 0.68로 매수 거래량이 크게 약화되었습니다. 실적 항목은 전년 동기 대비 매출 증가율 38.6%로 우수한 펀더멘털을 유지하고 있습니다. 오늘의 포인트는 RSI 과매도에 따른 반등 타진과 거래량 비율 1.0 회복입니다.",
+        "caution": "RSI 30 이하 과매도 상태로 거래량 동반 반등 신호 확인이 필요합니다."
       },
       {
         "name": "JP모건(JPM)",
         "scores": {
           "차": "⚠️",
-          "수": "❓",
+          "수": "⚠️",
           "재": "⚠️",
           "시": "⚠️",
           "실": "❌"
         },
         "grade": "관망",
-        "comment": "주가 311.50달러로 20일선(309.69달러) 위로 올라섰으며 RSI 43.8로 안정권입니다. 그러나 직전 분기 대비 매출 증감률이 -12.5%로 큰 폭 감소하여 실적 축이 ❌로 부진합니다. d_left 20일 후 실적 발표에서 이자이익 실적 개선 여부를 증명해야 하는 타이밍입니다. 오늘의 포인트: 315달러 안착 여부 및 금리 동향 확인.",
-        "caution": "매출 -12.5% 감소에 따른 실적 우려 및 금리 인하 국면에서의 마진 압박 리스크가 있습니다."
+        "comment": "차트 항목은 20일 이동평균선 상회 중이나 60일선 아래에 위치합니다. 수급 항목은 거래량 비율 1.05로 팽팽한 흐름입니다. 실적 항목은 직전 분기 대비 매출 증가율이 -12.5%로 실적 둔화세를 보이고 있습니다. 오늘의 포인트는 310달러선 지지와 금융업종 매수세 유입입니다.",
+        "caution": "실적 모멘텀 약화와 함께 14일 뒤 실적 발표 일정이 예정되어 있습니다."
       },
       {
         "name": "P&G(PG)",
         "scores": {
           "차": "✅",
-          "수": "❓",
+          "수": "✅",
           "재": "✅",
           "시": "⚠️",
           "실": "✅"
         },
         "grade": "관심 지속",
-        "comment": "주가는 176.49달러로 20일선(174.13달러)을 상회하며 상승 추세를 형성하고 있습니다. 필수소비재 대표주로서 안정적 브랜드 파워 재료와 함께 직전 분기 대비 매출이 9.8% 증가하여 실적 모멘텀도 높습니다. RSI 52.0으로 과열 없는 우상향 흐름을 전개 중입니다. 오늘의 포인트: 178달러 신고가 갱신 여부 점검.",
-        "caution": "원자재 가격 재상승 시 마진 훼손 리스크를 점검해야 합니다."
+        "comment": "차트 항목은 52주 신고가 근처에서 안정적 우상향 추세를 형성하고 있습니다. 수급 항목은 거래량 비율 1.59로 강한 매수 유입이 관측됩니다. 실적 항목은 전년 동기 대비 매출 증가율 4.0%로 방어주로서 안정적입니다. 오늘의 포인트는 175달러선 유지와 필수소비재 수급 유지입니다.",
+        "caution": "52주 고점 부근 위치로 상승 탄력이 둔화될 가능성이 있습니다."
       },
       {
         "name": "SCHD(미배당)",
         "scores": {
           "차": "✅",
-          "수": "❓",
+          "수": "⚠️",
           "재": "✅",
           "시": "⚠️",
           "실": "✅"
         },
         "grade": "관심 지속",
-        "comment": "주가 34.82달러로 20일선(34.56달러)을 넘어서며 안정적 수급 차트를 보여줍니다. 미국 고배당 가치주에 분산 투자되는 ETF 특성상 금리 안정기 방어적 포트폴리오 노출에 최적화되어 있습니다. RSI 43.0으로 매수 부담이 전혀 없는 안정적 자산 배분 구간입니다. 오늘의 포인트: 35.0달러 돌파 및 다우 지수와의 연동성 확인.",
-        "caution": "성장주 장세 심화 시 상대적 수익률 소외 가능성이 있습니다."
+        "comment": "미국 고배당주 기업들에 분산 투자하는 대표적 배당 ETF입니다. 차트 항목은 20일선과 60일선을 상회하며 안정적 상승 추세를 보입니다. 수급 항목은 거래량 비율 0.90으로 평이합니다. 오늘의 포인트는 배당수익률 매력 유지와 35달러선 돌파 여부입니다.",
+        "caution": "배당 성장주 중심 분산 ETF 특성상 기술주 대비 상승 속도가 더딜 수 있습니다."
       },
       {
         "name": "SPY(S&P500)",
         "scores": {
           "차": "⚠️",
-          "수": "❓",
+          "수": "✅",
           "재": "⚠️",
           "시": "⚠️",
           "실": "✅"
         },
         "grade": "관망",
-        "comment": "주가 740.23달러로 20일선(720.70달러) 상단에 안착하며 S&P500 대형주 전반에 분산 노출되는 대표 ETF입니다. 미국 시장 전반의 기업 실적 펀더멘털 기반이 유지되고 있어 실적 축은 긍정적입니다. RSI 56.6으로 시장 안정감에 발맞춘 지수 추종 흐름을 연출하고 있습니다. 오늘의 포인트: 745달러 신고가 시도 및 VIX 안정세(14.82 유지) 지속 여부.",
-        "caution": "지수 고점 영역 진입에 따른 매크로 악재 발생 시 지수 단기 변동성 리스크가 있습니다."
+        "comment": "미국 대형주 500개 기업에 분산 투자하는 대표 지수 ETF입니다. 차트 항목은 20일 이동평균선 위에서 RSI 56.6으로 안정적입니다. 수급 항목은 거래량 비율 1.83으로 높은 유입을 보여줍니다. 오늘의 포인트는 740달러 지지와 지수 전고점 갱신 여부입니다.",
+        "caution": "시장 전체 지수를 추종하므로 거시 경제 변동성에 직접 노출됩니다."
       },
       {
         "name": "VOO(S&P500)",
         "scores": {
           "차": "⚠️",
-          "수": "❓",
+          "수": "✅",
           "재": "⚠️",
           "시": "⚠️",
           "실": "✅"
         },
         "grade": "관망",
-        "comment": "주가는 680.68달러로 20일선(662.59달러) 위에서 SPY와 동일한 S&P500 지수 추종 성과를 보여줍니다. 낮은 운용 보수로 장기 보유 노출에 유리하며 미국 대형주 실적 성장의 수혜를 반영합니다. RSI 56.6으로 매수세가 정돈되어 지수 연동성이 양호합니다. 오늘의 포인트: S&P500 지수 7,450선 안착 확인.",
-        "caution": "대형 기술주 쏠림 현상 해소 시 지수 정체 리스크가 있습니다."
+        "comment": "S&P500 지수를 추종하는 저비용 분산 투자 ETF입니다. 차트 항목은 20일 이동평균선을 회복하며 반등세를 유지 중입니다. 수급 항목은 거래량 비율 1.78로 우수한 매수 흐름입니다. 오늘의 포인트는 거래량 유입 지속과 680달러선 안착입니다.",
+        "caution": "대형 기술주 비중이 높아 주요 테크기업 움직임에 영향을 받습니다."
       },
       {
         "name": "SOXX(미반도체)",
         "scores": {
           "차": "⚠️",
-          "수": "❓",
+          "수": "⚠️",
           "재": "✅",
           "시": "⚠️",
           "실": "✅"
         },
         "grade": "관망",
-        "comment": "주가는 141.76달러로 20일선(138.32달러) 상단에 있으나 당일 -0.96% 소폭 조정받았습니다. 엔비디아, 브로드컴 등 필라델피아 반도체 핵심 기업들에 집중 노출된 ETF로 AI 반도체 장기 재료와 실적은 강력합니다. 연변동성 67.7%로 개별주에 맞먹는 변동성을 보이고 있어 유의가 필요합니다. 오늘의 포인트: 140달러 지지선 안착 및 엔비디아 주가 연동 확인.",
-        "caution": "미·중 반도체 분쟁 및 밀수 조사 등 규제 이슈로 인한 ETF 단기 변동성 리스크가 높습니다."
+        "comment": "미국 주요 반도체 기업들에 집중 투자하는 섹터 ETF입니다. 차트 항목은 20일선 위이나 60일선 아래에서 횡보 중입니다. 수급 항목은 거래량 비율 0.83으로 유입이 소폭 하락했습니다. 오늘의 포인트는 반도체 업황 모멘텀 재개와 145달러 회복입니다.",
+        "caution": "개별 반도체 종목보다 분산되어 있으나 연변동성이 67.7%로 높습니다."
       },
       {
         "name": "ITA(미방산)",
         "scores": {
           "차": "✅",
-          "수": "❓",
+          "수": "✅",
           "재": "✅",
           "시": "⚠️",
           "실": "✅"
         },
         "grade": "관심 지속",
-        "comment": "주가 75.85달러로 20일선(72.76달러)을 시원하게 상회하며 우상향 추세가 돋보이는 방산 ETF입니다. 글로벌 지정학적 긴장 지속에 따른 방산 수주 증가 재료와 주요 방산 기업들의 실적 증가세가 조화를 이룹니다. RSI 59.1로 과열 없이 굳건한 우상향 밸런스를 유지 중입니다. 오늘의 포인트: 76.5달러 전고점 돌파 및 거래량 증가 확인.",
-        "caution": "지정학적 지정학 리스크 완화 시 단기 수급 이탈 가능성이 있습니다."
+        "comment": "미국 방산 및 항공우주 기업들에 투자하는 섹터 ETF입니다. 차트 항목은 20일 및 60일선 위에서 우상향 흐름입니다. 수급 항목은 거래량 비율 1.41로 양호한 유입이 이어지고 있습니다. 오늘의 포인트는 지정학적 리스크 동향 및 76달러 돌파입니다.",
+        "caution": "지정학적 정세 변화와 국방 예산 뉴스에 따라 변동성이 생길 수 있습니다."
       }
     ],
-    "stocks_at": "2026-12-25 03:52 KST",
+    "stocks_at": "2026-12-25 04:41 KST",
     "gate": {
       "KR": {
         "sym": "⚠️",
@@ -1372,50 +2297,44 @@
         "why": "S&P500 20일선 위, 추세 약함, VIX 14.82 (20 미만)"
       }
     },
-    "grade_rule": 2
+    "grade_rule": 3
   },
-  "grade_changes": [
-    {
-      "name": "인텔",
-      "from": "🟡",
-      "to": "🔴",
-      "from_grade": "관심·단기",
-      "to_grade": "비중조절 검토"
-    },
-    {
-      "name": "SCHD(미배당)",
-      "from": "🔴",
-      "to": "🟡",
-      "from_grade": "관망",
-      "to_grade": "관심 지속"
-    }
-  ],
+  "grade_changes": [],
   "track": {
     "start": "2026-11-16",
     "n_days": 33,
+    "backfilled_to": "2026-12-25",
     "horizons": {
       "1주": {
         "🟡": {
-          "n": 493,
-          "avg": 1.09,
-          "win": 54
+          "n": 237,
+          "days": 23,
+          "avg": 1.39,
+          "ex": 1.04,
+          "win": 56
         },
         "🔴": {
-          "n": 209,
-          "avg": 0.95,
-          "win": 55
+          "n": 340,
+          "days": 23,
+          "avg": 1.45,
+          "ex": 0.6,
+          "win": 59
         }
       },
       "4주": {
         "🟡": {
-          "n": 190,
-          "avg": 3.84,
-          "win": 59
+          "n": 80,
+          "days": 9,
+          "avg": 4.58,
+          "ex": 2.95,
+          "win": 56
         },
         "🔴": {
-          "n": 96,
-          "avg": 1.43,
-          "win": 48
+          "n": 133,
+          "days": 9,
+          "avg": 3.19,
+          "ex": 2.26,
+          "win": 59
         }
       }
     }
