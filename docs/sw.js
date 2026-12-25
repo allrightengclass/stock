@@ -1,5 +1,5 @@
 // 화면과 데이터는 항상 인터넷에서 먼저 받고, 끊겼을 때만 마지막으로 받은 것을 보여준다.
-const CACHE = "brief-v1";
+const CACHE = "brief-v2";
 const SHELL = ["./", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); });
 self.addEventListener("activate", e => e.waitUntil(

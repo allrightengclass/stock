@@ -313,15 +313,7 @@ def market_gate(metrics: dict) -> dict:
     return out
 
 
-def chart_score(d: dict) -> str:
-    """차(차트)를 20일선 위치·추세·RSI 과열로 판정."""
-    if not d or d.get("error") or d.get("last") is None or d.get("ma20") is None:
-        return "❓"
-    pts = int(d["last"] > d["ma20"]) + int(d.get("trend") == "상승")
-    sym = "✅" if pts == 2 else "⚠️" if pts == 1 else "❌"
-    if sym == "✅" and (d.get("rsi") or 0) >= 80:
-        sym = "⚠️"                                           # 과열
-    return sym
+chart_score = md.chart_score
 
 
 def rule_grade(scores: dict, kind: str) -> str:
@@ -387,7 +379,8 @@ def apply_rules(brief: dict, holdings: dict, watchlist: dict, gate: dict, featur
             d = src.get(it.get("name")) or {}
             it["scores"] = fixed_scores(it.get("scores"), d, gate)
             it["grade"] = rule_grade(it["scores"], kind)
-    feat = {d["name"]: d for d in (featured or {}).get("items") or []}
+    mine = {d.get("symbol") for d in list(holdings.values()) + list(watchlist.values())}
+    feat = {d["name"]: d for d in (featured or {}).get("items") or [] if d["symbol"] not in mine}   # 보유·관심과 등급이 겹치지 않게
     kept = []
     for it in brief.get("stock_scores") or []:
         d = feat.get(it.get("name"))
@@ -589,7 +582,7 @@ triggers는 시장 '전환 초입'을 확인하는 관찰 조건 4~6개. 반드�
 - note에는 현재 실측값·근거를 수치로 (예: "VIX 22.4 / 기준 20 이하", "원/달러 1,383 / 기준 1,350 하향").
 - 4~6개 중 최소 1~2개는 시장 지표가 아닌 '개별 종목 단위' 트리거로: 보유·관심·테마 종목 중 오늘 뉴스에 등장한 종목의 확인 조건(예: "삼성전기 — 외인·기관 동반 순매수 + 전고점 241.7만원 거래량 동반 돌파").
 - VIX·원/달러·달러인덱스·금리는 제공된 지표값으로 자동 판정. 수급·지정학은 뉴스 body 수치로 판단. status는 ✅충족 ⚠️부분 ❌미충족 ❓미확인.
-stock_scores는 특징주 데이터에서 등급이 높은 순으로 최대 4개. 확률 3개 합은 100%.
+stock_scores는 특징주 데이터에서 최대 4개. 보유·관심 종목은 넣지 마라. 확률 3개 합은 100%.
 holdings_scores는 '내 보유 종목' 전체를 차수재시실로 채점한다.
 holdings_scores와 watchlist_scores의 comment는 5축 중 핵심 2~3개 축을 '왜 그렇게 채점했는지' 구체적 근거로 3~4문장 작성하고, 마지막에 '오늘의 포인트'를 한 가지 짚어라. 포인트는 가능하면 정량 조건으로(나쁜 예: "수급을 지켜볼 것" / 좋은 예: "외인 순매수 2일 연속 여부와 21만원 지지 확인").
 watchlist_scores는 '관심 종목' 전체를 차수재시실로 채점한다.
@@ -859,7 +852,7 @@ def main():
         for lab, k in (("한국", "KOSPI"), ("미국", "S&P500")))
     news = fetch_news()
     try:
-        featured = screener.featured_stocks(top=8)
+        featured = screener.featured_stocks(top=12)
     except Exception as e:
         featured = {"date": None, "items": [], "error": f"screener 오류: {e}"}
     holdings = {}

@@ -162,6 +162,17 @@ def analyze(name, symbol, group="지표"):
         return {**base, "error": str(e)[:120]}
 
 
+def chart_score(d: dict) -> str:
+    """차(차트)를 20일선 위치·추세·RSI 과열로 판정."""
+    if not d or d.get("error") or d.get("last") is None or d.get("ma20") is None:
+        return "❓"
+    pts = int(d["last"] > d["ma20"]) + int(d.get("trend") == "상승")
+    sym = "✅" if pts == 2 else "⚠️" if pts == 1 else "❌"
+    if sym == "✅" and (d.get("rsi") or 0) >= 80:
+        sym = "⚠️"                                           # 과열
+    return sym
+
+
 # ── 수급 ────────────────────────────────────────────────
 def kr_flow_rows(code, before=None, size=20):
     p = {"pageSize": size}

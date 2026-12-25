@@ -12,6 +12,7 @@
 - `guard.py`: 갱신할 차례인지 판단. GitHub 예약이 몇 시간씩 밀려서 여러 번 예약해 두고 아침(06~12시), 저녁(16~24시)마다 한 번만 통과시킨다. AI 분석이 실패했으면 다음 예약 때 다시 시도한다.
 - `market_data.py`: 시세(야후, 국내 당일 종가는 네이버로 보정), 외국인·기관 순매수(네이버), 예상 등락폭 계산
 - `screener.py`: 거래대금 상위 특징주
+- `universe.py`: 이용자가 담을 수 있는 공용 종목 약 400개의 규칙 점수 (docs/universe.json)
 - `analyze.py`: 뉴스 수집, 차·수·시와 등급 규칙 계산, Gemini 해설(재료·실적 판단 포함), 성적표 집계
 - `docs/`: 화면(index.html), 데이터(data.json), 신호 기록(history.json), 앱 설치용 파일(manifest, sw.js)
 

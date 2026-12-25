@@ -39,12 +39,16 @@ jobs:
         run: |
           pip install -q -r requirements.txt
           python analyze.py
+      - name: Build stock universe
+        if: steps.guard.outputs.run == 'true'
+        continue-on-error: true
+        run: python universe.py
       - name: Commit data
         if: steps.guard.outputs.run == 'true'
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add docs/data.json docs/history.json
+          git add docs/data.json docs/history.json docs/universe.json
           git diff --staged --quiet || git commit -m "update briefing $(date -u +%Y-%m-%d)"
           git pull --rebase origin main
           git push
