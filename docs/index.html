@@ -435,6 +435,24 @@
   html[data-c=kr]{--up:#ff5a6e;--down:#5b9dff}
   html[data-c=kr] .sc:nth-child(1) .bar{background:var(--up)}
   body{-webkit-tap-highlight-color:transparent}
+  /* 촘촘한 종목 줄 */
+  #my-lists .stk-list{gap:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  #my-lists .stk{border:none;border-radius:0;border-top:1px solid var(--line);background:none}
+  #my-lists .stk:first-child{border-top:none}
+  #my-lists .stk summary{padding:7px 14px;min-height:52px}
+  #my-lists .stk-id .stk-nm{margin:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #my-lists .stk-mine{margin:0;font-family:Pretendard,sans-serif;font-variant-numeric:tabular-nums}
+  .stk-body>.grade{display:inline-block;margin-bottom:10px}
+  .hero{background:linear-gradient(150deg,#141c2b,#0f1420);border:1px solid #243049;border-radius:16px;padding:17px 18px;margin-bottom:14px}
+  .hero>b{display:block;font-size:27px;letter-spacing:-.02em;line-height:1.35;font-variant-numeric:tabular-nums}
+  .hero small{font-size:13px;color:var(--dim)}
+  .hero dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin-top:11px;padding-top:11px;border-top:1px solid #243049;font-size:14px}
+  .hero dt{color:var(--dim)}.hero dd{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+  .hero p{font-size:13px;color:#e7c14e;margin-top:10px;line-height:1.55}
+  .ql{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .ql div{display:grid;grid-template-columns:1fr auto 74px;gap:10px;align-items:center;min-height:44px;padding:0 15px;border-top:1px solid var(--line);font-size:14.5px;font-variant-numeric:tabular-nums}
+  .ql div:first-child{border-top:none}.ql span:nth-child(n+2){text-align:right}.ql span:last-child{font-weight:600}
+  @media(min-width:900px){.ql{display:grid;grid-template-columns:1fr 1fr}.ql div:nth-child(2){border-top:none}}
 </style>
 <script>try{if(localStorage.getItem("color")==="kr")document.documentElement.dataset.c="kr"}catch(e){}</script>
 </head>
@@ -483,6 +501,7 @@ async function load(){
   }
   document.getElementById("disc").textContent = data.disclaimer||"";
 
+  window.UPDATED_AT = data.updated_at;
   const b = data.brief||{};
   const m = data.metrics||{};
   let h = "";
@@ -558,20 +577,8 @@ async function load(){
   const scoreLegend = `<div class="legend">종목을 누르면 다섯 칸 점수와 근거가 펼쳐집니다. <b>차트·수급·시황과 등급은 규칙으로 계산</b>하고 재료·실적은 AI가 판단합니다.</div>`;
 
   // 카드 렌더 헬퍼 + 지표 분류
-  const renderQuotes = items => {
-    let s = `<div class="quotes">`;
-    items.forEach(d=>{
-      if(d.error){ s+=`<div class="q"><div class="nm">${d.name}</div><div class="err" style="font-size:12px">데이터 없음</div></div>`; return; }
-      const chg = (d.chg_pct==null)?"—":`${sign(d.chg_pct)}${Math.abs(d.chg_pct)}%`;
-      s += `<div class="q" data-fade>
-        <div class="nm">${d.name}</div>
-        <div class="px">${d.last==null?"—":fmtNum(d.last)}</div>
-        <div class="ch ${cls(d.chg_pct||0)}">${chg}</div>
-        <div class="sub"><span class="tip" data-tip="가격이 얼마나 출렁이는지를 연 단위로 환산한 값. 높을수록 위험과 기회가 모두 큽니다.">변동성</span> ${d.vol_annual??"—"}% · <span class="tip" data-tip="0~100 사이 값. 70 이상이면 과열(비싼 편), 30 이하면 과매도(싼 편) 신호로 봅니다.">RSI</span> ${d.rsi??"—"} · ${d.trend||""}</div>
-      </div>`;
-    });
-    return s + `</div>`;
-  };
+  const renderQuotes = items => `<div class="ql">${items.map(d=>d.error?`<div><span>${d.name}</span><span></span><span style="color:var(--faint)">없음</span></div>`
+    :`<div><span>${d.name}${d.live?' <small class="live">장중</small>':""}</span><span>${fmtNum(d.last)}</span><span class="${cls(d.chg_pct||0)}">${d.chg_pct>0?"+":""}${d.chg_pct??"—"}%</span></div>`).join("")}</div>`;
   const all = Object.values(m);
   const idx = all.filter(d=>(d.group||"지표")==="지표");
   const etf = all.filter(d=>d.group==="ETF");
@@ -663,14 +670,14 @@ async function load(){
     const e=DB[sy]; if(!e) return "";
     const g=e.ai?e.ai.grade||"":"", d=e.meta, pl=myPnl(e.name,d);
     return `<details class="stk" data-sy="${sy}"><summary><span class="stk-sig">${e.ai?signal(g):"⚪"}</span>
-      <span class="stk-id"><span class="stk-nm">${e.name}</span>${e.ai?`<span class="grade ${gradeClass(g)}">${g}</span>`:`<span class="grade g-rule">규칙 점수</span>`}${pl!=null?`<span class="stk-mine">내 손익 <span class="${cls(pl)}">${pl>0?"+":""}${pl.toFixed(1)}%</span></span>`:""}</span>
+      <span class="stk-id"><span class="stk-nm">${e.name}</span>${pl!=null?`<span class="stk-mine">손익 <span class="${cls(pl)}">${pl>0?"+":""}${pl.toFixed(1)}%</span></span>`:""}</span>
       ${pxHtml(d)}<span class="stk-arrow">▾</span></summary>
-      <div class="stk-body">${earningsBadge(d)}${factsHtml(d)}${myWhy(e.name)}<div class="gauges">${gaugeHtml(e.scores)}</div>
+      <div class="stk-body">${e.ai?`<span class="grade ${gradeClass(g)}">${g}</span>`:`<span class="grade g-rule">규칙 점수만 제공</span>`}${earningsBadge(d)}${factsHtml(d)}${myWhy(e.name)}<div class="gauges">${gaugeHtml(e.scores)}</div>
       ${e.ai?`<p>${e.ai.comment||""}</p>${e.ai.caution?`<div class="caution">⚠ ${e.ai.caution}</div>`:""}`:`<p style="color:var(--dim)">차트·수급·시황만 규칙으로 계산한 종목입니다. AI 해설은 제공하지 않습니다.</p>`}
       <div class="stk-act"><button class="mini" onclick="openCheck('${sy}')">내 평단·손절가 입력</button><button class="mini" onclick="moveStk('${sy}','${k==="h"?"w":"h"}')">${k==="h"?"관심으로":"보유로"} 옮기기</button><button class="mini" onclick="moveStk('${sy}',null)">빼기</button></div></div></details>`;
   };
   window.sigRank = sy => { const e=DB[sy]; return !e||!e.ai?3:["🟢","🟡","🔴"].indexOf(signal(e.ai.grade||"")); };
-  h += `<div class="section-label" style="margin-top:4px">내 종목</div>
+  h += `<div id="my-hero"></div>
     <div class="bar"><button class="pri" onclick="openPick()">＋ 종목 찾아 담기</button>
       <select id="my-sort" aria-label="정렬" onchange="setSort(this.value)"><option value="">담은 순서</option><option value="up">오른 순</option><option value="dn">내린 순</option><option value="sig">신호 순</option><option value="pl">내 손익 순</option></select></div>
     <div id="my-lists"></div>`;
@@ -680,7 +687,7 @@ async function load(){
   if(data.track&&data.track.horizons){
     const tr=data.track, hz=tr.horizons, sg=v=>(v>0?"+":"")+v;
     const row=lab=>`<tr><th>${lab} 뒤</th>${["🟢","🟡","🔴"].map(c=>{ const x=(hz[lab]||{})[c];
-      return x&&x.ex!=null?`<td class="mono ${cls(x.ex)}">${sg(x.ex)}%p<span>수익 ${sg(x.avg)}% · ${x.days}일치</span></td>`:`<td class="mono" style="color:var(--faint)">—</td>`; }).join("")}</tr>`;
+      return x&&x.ex!=null?`<td class="mono ${cls(x.ex)}">${sg(x.ex)}%p<span>수익 ${sg(x.avg)}%</span></td>`:`<td class="mono" style="color:var(--faint)">—</td>`; }).join("")}</tr>`;
     const gap=lab=>{ const r=hz[lab]||{}, t=r["🟢"]||r["🟡"], w=r["🔴"]; return t&&w&&t.ex!=null?{d:t.ex-w.ex,w:t.win-w.win,n:Math.min(t.days,w.days)}:null; };
     const g1=gap("1주"), g4=gap("4주");
     const good=g1&&g4&&g1.d>1&&g4.d>1&&g1.w>0&&g4.w>0&&g4.n>=40;
@@ -799,8 +806,8 @@ async function load(){
     h += `<div class="section-label" id="sec-vol">다음 거래일 예상 등락폭</div><div class="fc">`;
     fck.forEach(k=>{ const x=fc[k]; h+=`<div class="fc-c" data-fade><div class="fc-t">${k}<span>±${x.pct}%</span></div>
       <div class="fc-r"><span>${fmtNum(x.low)}</span><span>~</span><span>${fmtNum(x.high)}</span></div>
-      <div class="fc-n">최근 1년과 비교하면 <b>${x.level}</b>. 같은 방법으로 지난 ${x.n}거래일을 맞혀 보니 ${x.hit}%가 범위 안에 들었습니다. 오를지 내릴지는 알려 주지 않습니다.</div></div>`; });
-    h += `</div>`;
+      <div class="fc-n">최근 1년과 비교하면 <b>${x.level}</b> · 지난 ${x.n}거래일 적중 ${x.hit}%</div></div>`; });
+    h += `</div><p class="fc-n" style="margin:9px 3px 14px">최근 변동성으로 계산한 범위입니다. 오를지 내릴지는 알 수 없습니다.</p>`;
   }
   if(b.volatility_outlook){
     h += `<div class="vol" data-fade><div class="lab">⚡ 변동성 해설</div><p>${b.volatility_outlook}</p></div>`;
@@ -876,7 +883,7 @@ async function load(){
   }
 
   // ⑩ 실시간 지표 + 차트 + ETF
-  h += `<div class="section-label" id="sec-quotes">주요 지표</div>` + renderQuotes(idx);
+  h += `<div class="section-label" id="sec-quotes">주요 지표</div>` + renderQuotes(idx.filter(d=>!((data.holdings||{})[d.name])));
   if(etf.length) h += `<details class="fold" data-fade><summary>📦 ETF 시세 <span class="fold-hint">탭해서 펼치기</span></summary><div class="fold-body">${renderQuotes(etf)}</div></details>`;
 
   // ⑪ 관찰 트리거
@@ -989,6 +996,15 @@ const CSSV = n => getComputedStyle(document.documentElement).getPropertyValue(n)
 const store = { get:(k,d)=>{ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } }, set:(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
 function flipColor(){ const kr=document.documentElement.dataset.c==="kr"; try{ localStorage.setItem("color",kr?"us":"kr"); }catch(e){} location.reload(); }
 
+// 앱을 다시 열면 새 브리핑이 있는지 확인하고, 있으면 보던 탭 그대로 새로 그린다
+let checkedAt=Date.now();
+document.addEventListener("visibilitychange",async()=>{
+  if(document.visibilityState!=="visible"||Date.now()-checkedAt<60000) return;
+  checkedAt=Date.now();
+  try{ const j=await fetch("data.json?t="+Date.now()).then(r=>r.json());
+    if(window.UPDATED_AT&&j.updated_at!==window.UPDATED_AT&&!document.querySelector("dialog[open]")) location.reload(); }catch(e){}
+});
+
 // 탭 전환 (뒤로 가기 가능, 탭마다 읽던 위치 기억)
 let curTab=null; const scrollAt={};
 function showTab(){
@@ -1024,16 +1040,32 @@ function renderMine(){
   const part=(k,t)=>l[k].length?`<div class="section-label" style="font-size:14.5px;margin:20px 0 9px">${t} <span style="color:var(--faint);font-weight:500">${l[k].length}</span></div><div class="stk-list">${sorted(l[k]).map(x=>rowHtml(x,k)).join("")}</div>`:"";
   box.innerHTML=l.h.length+l.w.length?part("h","보유")+part("w","관심"):`<div class="emp">아직 담은 종목이 없습니다.<br>위 버튼을 눌러 보유하거나 지켜보는 종목을 담아 보세요.</div>`;
   box.querySelectorAll("details").forEach(e=>{ if(open.has(e.dataset.sy)) e.open=true; });
+  renderHero(l);
   const so=document.getElementById("my-sort"); if(so) so.value=store.get("my_sort","");
   // 오늘 탭: 내 보유 종목 움직임
   const t=document.getElementById("my-today"), hs=l.h.length?l.h:l.w; if(!t) return;
   if(!hs.length){ t.innerHTML=`<div class="section-label">내 종목 오늘</div><div class="emp">종목을 담으면 오늘 많이 움직인 종목을 여기서 바로 볼 수 있습니다.<br><a href="#mine" style="color:var(--accent);display:inline-block;padding:10px">종목 담으러 가기</a></div>`; return; }
-  let val=0,prev=0; hs.forEach(x=>{ const e=DB[x],s=store.get("ck_"+e.name,null),d=e.meta; if(!s||!s.qty||d.last==null) return;
+  let val=0,prev=0; l.h.concat(l.w).forEach(x=>{ const e=DB[x],s=store.get("ck_"+e.name,null),d=e.meta; if(!s||!s.qty||d.last==null) return;
     const v=s.qty*d.last*(/\.K[SQ]$/.test(x)?1:window.FX_KRW); val+=v; prev+=v/(1+(d.chg_pct||0)/100); });
   const mv=hs.filter(x=>DB[x].meta.chg_pct).sort((a,c)=>Math.abs(DB[c].meta.chg_pct)-Math.abs(DB[a].meta.chg_pct)).slice(0,6);
   const df=val-prev;
   t.innerHTML=`<div class="section-label">내 종목 오늘</div>${val?`<div class="tot"><span>직전 거래일 하루 변화<br><span style="font-size:12px;color:var(--faint)">수량을 넣은 종목 합계, 환율 변화 제외</span></span><b class="${cls(df)}">${df>0?"+":""}${Math.round(df/1e4).toLocaleString()}만원</b></div>`:""}
     <div class="mv">${mv.map(x=>{ const c=DB[x].meta.chg_pct; return `<a href="#mine" onclick="focusStk('${x}')"><span>${DB[x].name}</span><span class="mono ${cls(c)}">${c>0?"+":""}${c}%</span></a>`; }).join("")}</div>`;
+}
+function renderHero(l){
+  const box=document.getElementById("my-hero"); if(!box) return;
+  const won=v=>Math.abs(v)>=1e8?(v/1e8).toFixed(2)+"억원":Math.round(v/1e4).toLocaleString()+"만원", sg=v=>(v>0?"+":"")+v.toFixed(1)+"%";
+  let val=0,cost=0,prev=0,risk=0,nr=0; const no=[];
+  l.h.concat(l.w).forEach(x=>{ const e=DB[x],s=store.get("ck_"+e.name,null),d=e.meta; if(!s||!s.qty||!s.buy||d.last==null) return;
+    const m=/\.K[SQ]$/.test(x)?1:window.FX_KRW, v=s.qty*d.last*m; val+=v; cost+=s.qty*s.buy*m; prev+=v/(1+(d.chg_pct||0)/100);
+    if(s.stop){ nr++; risk+=Math.max(0,(d.last-s.stop)*s.qty*m); } else no.push(e.name); });
+  if(!val){ box.innerHTML=l.h.length?`<div class="hero"><small>종목을 눌러 <b style="color:var(--ink)">내 평단·손절가 입력</b>에서 평단과 수량을 넣으면 내 손익과 손절 때 잃는 금액이 여기에 나옵니다.</small></div>`:""; return; }
+  const pl=val-cost, dv=val-prev;
+  box.innerHTML=`<div class="hero"><small>내 평가액</small><b>${won(val)}</b><dl>
+    <dt>전체 손익</dt><dd class="${cls(pl)}">${pl>0?"+":""}${won(pl)} (${sg(pl/cost*100)})</dd>
+    <dt>직전 거래일 변화</dt><dd class="${cls(dv)}">${dv>0?"+":""}${won(dv)} (${sg(dv/prev*100)})</dd>
+    ${nr?`<dt>손절가에 모두 닿으면</dt><dd>${risk?"-":""}${won(risk)} (평가액의 ${(risk/val*100).toFixed(1)}%)</dd>`:""}</dl>
+    ${no.length?`<p>손절가를 안 정한 종목: ${no.map(esc).join(", ")}</p>`:""}</div>`;
 }
 function focusStk(sy){ setTimeout(()=>{ const e=[...document.querySelectorAll("#my-lists details")].find(x=>x.dataset.sy===sy); if(e){ e.open=true; e.scrollIntoView({block:"center"}); } },80); }
 function openPick(){ document.getElementById("pk-dlg").showModal(); document.getElementById("pk-q").value=""; drawPick(); }
@@ -1041,7 +1073,7 @@ function drawPick(){
   const norm=v=>v.replace(/&amp;/g,"&").replace(/\s/g,"").toUpperCase(), q=norm(document.getElementById("pk-q").value), l=myList();
   const all=Object.values(DB), hit=q?all.filter(e=>norm(e.name).includes(q)||e.sym.toUpperCase().startsWith(q))
     .sort((a,c)=>(norm(c.name).startsWith(q)||c.sym===q)-(norm(a.name).startsWith(q)||a.sym===q)):[...l.h,...l.w].map(x=>DB[x]);
-  document.getElementById("pk-res").innerHTML=(q?"":`<p style="font-size:13px;color:var(--dim)">국내 200종목, 미국 주요 종목, ETF까지 ${all.length}개 중에서 찾을 수 있습니다.</p>`)+
+  document.getElementById("pk-res").innerHTML=(q?"":`<p style="font-size:13px;color:var(--dim)">국내 주요 종목, 미국 주요 종목, ETF까지 ${all.length}개 중에서 찾을 수 있습니다.</p>`)+
     (hit.slice(0,40).map(e=>{ const b=(k,t)=>`<button class="mini${l[k].includes(e.sym)?" on":""}" aria-pressed="${l[k].includes(e.sym)}" onclick="moveStk('${e.sym}',${l[k].includes(e.sym)?"null":`'${k}'`})">${t}</button>`;
       return `<div><span class="rn">${e.name}<small>${e.sym.replace(/\.K[SQ]$/,"")} · ${e.sector||""}</small></span>${b("h","보유")}${b("w","관심")}</div>`; }).join("")||(q?`<p class="emp">찾는 종목이 없습니다. 국내 중소형주 일부는 아직 담을 수 없습니다.</p>`:""));
 }
@@ -1155,8 +1187,6 @@ function renderPortfolio(){
   const fmtW = v => v>=1e8 ? (v/1e8).toFixed(2)+"억" : Math.round(v/1e4).toLocaleString()+"만";
   const cells=document.getElementById("pf-cells");
   cells.innerHTML=`
-    <div class="chk-cell"><div class="ck">총 평가액 (원화 환산)</div><div class="cv">${fmtW(total)}원</div></div>
-    <div class="chk-cell"><div class="ck">총 손익</div><div class="cv ${pnl>=0?'up':'down'}">${pnl>=0?"+":""}${pnlPct.toFixed(1)}%</div></div>
     <div class="chk-cell"><div class="ck">상위 3종목 집중도</div><div class="cv ${top3>60?'warn':''}">${top3.toFixed(0)}%</div></div>
     <div class="chk-cell"><div class="ck">최대 섹터 · ${maxSec[0]}</div><div class="cv ${maxSecPct>50?'warn':''}">${maxSecPct.toFixed(0)}%</div></div>`;
 

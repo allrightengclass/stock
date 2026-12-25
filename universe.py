@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 이용자가 '내 종목'에 담을 수 있는 공용 종목 데이터 → docs/universe.json
-국내 시가총액 상위(코스피 150, 코스닥 50), 국내 ETF 순자산 상위 45, 미국 주요 종목과 ETF.
+국내 시가총액 상위(코스피 250, 코스닥 250), 국내 ETF 순자산 상위 45, 미국 주요 종목과 ETF.
 AI를 쓰지 않고 차트·수급만 규칙으로 계산한다. 실패하면 이전 파일을 그대로 둔다.
 """
 import json
@@ -64,14 +64,17 @@ def kr_sectors(need, known):
 
 def kr_list():
     rows = []
-    for market, suffix, n in (("KOSPI", ".KS", 150), ("KOSDAQ", ".KQ", 50)):
+    for market, suffix, n in (("KOSPI", ".KS", 250), ("KOSDAQ", ".KQ", 250)):
         got = []
-        for page in (1, 2):
+        for page in (1, 2, 3):
             d = md._get(f"https://m.stock.naver.com/api/stocks/marketValue/{market}", page=page, pageSize=100)
             got += [s for s in d["stocks"] if s.get("stockEndType") == "stock"]
         for s in got[:n]:
-            rows.append({"n": s["stockName"], "y": s["itemCode"] + suffix, "last": md._num(s["closePrice"]),
-                         "day": s["localTradedAt"][:10], "vol": md._num(s["accumulatedTradingVolume"])})
+            try:
+                rows.append({"n": s["stockName"], "y": s["itemCode"] + suffix, "last": md._num(s["closePrice"]),
+                             "day": s["localTradedAt"][:10], "vol": md._num(s["accumulatedTradingVolume"])})
+            except ValueError:                               # 거래정지 등으로 값이 '-'인 종목
+                continue
     r = requests.get("https://finance.naver.com/api/sise/etfItemList.nhn", headers=md.UA, timeout=15)
     etfs = json.loads(r.content.decode("euc-kr", "ignore"))["result"]["etfItemList"]
     day = rows[0]["day"]
@@ -95,7 +98,7 @@ def build():
     syms = [r["y"] for r in rows]
     data = pd.concat([yf.download(syms[i:i + 100], period="1y", auto_adjust=True, progress=False, threads=6)[["Close", "Volume"]]
                       for i in range(0, len(syms), 100)], axis=1, sort=True)
-    with ThreadPoolExecutor(5) as ex:
+    with ThreadPoolExecutor(8) as ex:
         def rows_of(r):
             try:
                 return md.kr_flow_rows(r["y"][:6], size=20)
