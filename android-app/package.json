@@ -1,0 +1,1 @@
+{"name":"stock-note","version":"1.0.0","private":true,"scripts":{"sync":"mkdir -p www && cp ../docs/app/index.html www/ && cap sync android"},"dependencies":{"@capacitor/android":"^9.2.1","@capacitor/app":"^9.0.3","@capacitor/cli":"^9.2.1","@capacitor/core":"^9.2.1"}}

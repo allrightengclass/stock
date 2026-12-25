@@ -14,6 +14,7 @@
 - `screener.py`: 거래대금 상위 특징주
 - `universe.py`: 이용자가 담을 수 있는 공용 종목 약 400개의 규칙 점수 (docs/universe.json)
 - `analyze.py`: 뉴스 수집, 차·수·시와 등급 규칙 계산, Gemini 해설(재료·실적 판단 포함), 성적표 집계
+- `public_data.py`, `docs/app/`, `android-app/`, `store/`: 스토어 공개용 앱 「주식 점검노트」. 금융위원회 공공데이터만 쓴다(저장소 비밀값 `DATA_GO_KR_KEY` 필요)
 - `docs/`: 화면(index.html), 데이터(data.json), 신호 기록(history.json), 앱 설치용 파일(manifest, sw.js)
 
 네이버 주소는 비공식이라 바뀔 수 있다. 막히면 수급과 특징주만 비고 나머지는 계속 동작한다.
