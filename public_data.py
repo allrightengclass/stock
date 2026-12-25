@@ -137,7 +137,7 @@ def build(key):
                     "dn": sum(c < 0 for c in chg), "s": [round(float(v), 2) for v in s.tail(60)]})
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
-        json.dump({"v": 1, "d": f"{latest[:4]}-{latest[4:6]}-{latest[6:]}", "made": md.now_kst().strftime("%Y-%m-%d %H:%M"),
+        json.dump({"v": 1, "src": "금융위원회 주식·증권상품·지수시세정보(공공데이터포털)을 가공함", "lic": "CC BY-SA 4.0 (저작자표시-동일조건변경허락), 공공누리 제1유형", "d": f"{latest[:4]}-{latest[4:6]}-{latest[6:]}", "made": md.now_kst().strftime("%Y-%m-%d %H:%M"),
                    "idx": idx, "items": rows}, f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     print(f"저장: {latest} 기준 {len(rows)}종목, 지수 {len(idx)}개")
 
